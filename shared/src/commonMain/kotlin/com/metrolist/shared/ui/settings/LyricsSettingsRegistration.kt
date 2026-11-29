@@ -169,6 +169,12 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
                 range = LyricsTextSizeRange,
                 steps = 29,
             ) { settings.lyricsTextSize = it.roundToInt().toFloat() }
+            switch(
+                id = "lyricsAlwaysShowBackgroundLines",
+                title = stringResource(Res.string.lyrics_always_show_background_lines),
+                description = stringResource(Res.string.lyrics_always_show_background_lines_description),
+                checked = settings.lyricsAlwaysShowBackgroundLines,
+            ) { settings.lyricsAlwaysShowBackgroundLines = it }
             inlineSlider(
                 id = "lyricsLineSpacing",
                 title = stringResource(Res.string.lyrics_line_spacing),
@@ -276,6 +282,7 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
         val provider = preset.id
         val directProvider = isDirectLyricsTranslationProvider(provider)
         val oauthConnected = preset.supportsOAuth && settings.lyricsOpenRouterOAuthKey.isNotBlank()
+        val connectionTestState = rememberAiLyricsConnectionTestState(provider)
         val activationChoices =
             listOf(
                 SettingsChoice("Automatic", stringResource(Res.string.automatic)),
@@ -480,7 +487,7 @@ internal fun SettingsUiRegistryBuilder.registerLyricsSettings(host: SharedSettin
             if (!directProvider) {
                 group("connectionTest", stringResource(Res.string.ai_test_connection)) {
                     custom(id = "aiConnectionTest", title = stringResource(Res.string.ai_test_connection)) {
-                        AiLyricsConnectionTestSetting(preset, provider, oauthConnected)
+                        AiLyricsConnectionTestSetting(provider, oauthConnected, connectionTestState)
                     }
                 }
             }
