@@ -78,6 +78,7 @@ internal class DlnaSession(
     private lateinit var descriptor: DlnaDescriptor
     private var pollingJob: Job? = null
     private var lastPoll: TimeMark? = null
+    private var lastVolumePoll: TimeMark? = null
 
     @Volatile private var lastPlayingPositionMs: Long? = null
 
@@ -117,18 +118,11 @@ internal class DlnaSession(
             descriptor = fetchDlnaDescriptor(descriptorLocation)
         }
         lastPoll = null
+        lastVolumePoll = null
         lastPlayingPositionMs = null
         lastPlayingTrackUri = null
         stopRequested = false
-        val mimeType = requireNotNull(media.resource.mimeType).substringBefore(';').trim()
-        // Sonos reports 0:00:00 for a zero duration and then never ends the track, so the attribute is omitted when unknown.
-        val durationAttribute = if (media.durationMs > 0L) " duration=\"${formatDlnaTime(media.durationMs)}\"" else ""
-        val didl =
-            """<DIDL-Lite xmlns="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/"><item id="0" parentID="0" restricted="1"><dc:title>${xmlEscape(
-                media.title,
-            )}</dc:title><upnp:class>object.item.audioItem.musicTrack</upnp:class><res protocolInfo="http-get:*:${xmlEscape(
-                mimeType,
-            )}:*"$durationAttribute>${xmlEscape(mediaUrl)}</res></item></DIDL-Lite>"""
+        val didl = dlnaTrackMetadata(mediaUrl, media)
         val setUriResult =
             runCatching {
                 soap(
@@ -167,12 +161,13 @@ internal class DlnaSession(
                 volume = readVolume(logFailure = false) ?: _state.value.volume,
                 mediaGeneration = mediaGeneration,
             )
+        lastVolumePoll = TimeSource.Monotonic.markNow()
         if (pollingJob == null) {
             pollingJob =
                 scope.launch(Dispatchers.IO) {
                     var consecutiveErrors = 0
                     while (isActive && !closed) {
-                        delay(POLL_INTERVAL_MS.milliseconds)
+                        delay((if (_state.value.isPlaying) POLL_INTERVAL_MS else IDLE_POLL_INTERVAL_MS).milliseconds)
                         val ok = runCatching { pollState() }.isSuccess
                         if (ok) {
                             consecutiveErrors = 0
@@ -237,7 +232,11 @@ internal class DlnaSession(
                     "<InstanceID>0</InstanceID><Channel>Master</Channel><DesiredVolume>$requestedVolume</DesiredVolume>",
                 )
             }.onSuccess {
-                _state.value = _state.value.copy(volume = requestedVolume / 100f)
+                synchronized(seekLock) {
+                    val actualVolume = readVolume(logFailure = false) ?: requestedVolume / 100f
+                    _state.value = _state.value.copy(volume = actualVolume)
+                    lastVolumePoll = TimeSource.Monotonic.markNow()
+                }
             }.onFailure {
                 Logger.w("DlnaSession", "Volume control failed: ${it::class.simpleName}")
             }
@@ -279,7 +278,13 @@ internal class DlnaSession(
             val transportState = transport.text("CurrentTransportState")
             val transportStatus = transport.text("CurrentTransportStatus")
             val transportOk = transportStatus.equals("OK", ignoreCase = true)
-            val volume = readVolume(logFailure = false) ?: current.volume
+            val volume =
+                if (lastVolumePoll?.elapsedNow()?.inWholeMilliseconds?.let { it >= VOLUME_POLL_INTERVAL_MS } != false) {
+                    lastVolumePoll = TimeSource.Monotonic.markNow()
+                    readVolume(logFailure = false) ?: current.volume
+                } else {
+                    current.volume
+                }
             val isPlaying = transportState == "PLAYING" || transportState == "TRANSITIONING"
             val isBuffering = transportState == "TRANSITIONING"
             normalizeSonosPlayMode()
@@ -437,6 +442,33 @@ internal class DlnaSession(
         closed = true
         pollingJob?.cancel()
         _state.value = CastSessionState(mediaGeneration = mediaGeneration)
+    }
+}
+
+internal fun dlnaTrackMetadata(
+    mediaUrl: String,
+    media: CastMedia,
+): String {
+    val mimeType = requireNotNull(media.resource.mimeType).substringBefore(';').trim()
+    // Sonos never ends a track with an explicit zero duration, so omit unknown durations.
+    val durationAttribute = if (media.durationMs > 0L) " duration=\"${formatDlnaTime(media.durationMs)}\"" else ""
+    return buildString {
+        append("""<DIDL-Lite xmlns="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/" """)
+        append("""xmlns:dc="http://purl.org/dc/elements/1.1/" """)
+        append("""xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/"><item id="0" parentID="0" restricted="1">""")
+        append("<dc:title>${xmlEscape(media.title)}</dc:title>")
+        append("<upnp:class>object.item.audioItem.musicTrack</upnp:class>")
+        media.artist?.takeIf(String::isNotBlank)?.let {
+            append("<upnp:artist>${xmlEscape(it)}</upnp:artist>")
+        }
+        media.album?.takeIf(String::isNotBlank)?.let {
+            append("<upnp:album>${xmlEscape(it)}</upnp:album>")
+        }
+        media.artworkUrl?.takeIf(String::isNotBlank)?.let {
+            append("<upnp:albumArtURI>${xmlEscape(it)}</upnp:albumArtURI>")
+        }
+        append("""<res protocolInfo="http-get:*:${xmlEscape(mimeType)}:*"$durationAttribute>""")
+        append("${xmlEscape(mediaUrl)}</res></item></DIDL-Lite>")
     }
 }
 
@@ -643,17 +675,15 @@ private fun Document.text(localName: String): String? = elements(localName).firs
 
 private fun xmlEscape(value: String): String =
     buildString(value.length) {
-        value.forEach {
-            append(
-                when (it) {
-                    '&' -> "&amp;"
-                    '<' -> "&lt;"
-                    '>' -> "&gt;"
-                    '"' -> "&quot;"
-                    '\'' -> "&apos;"
-                    else -> it
-                },
-            )
+        value.codePoints().forEach {
+            when (it) {
+                '&'.code -> append("&amp;")
+                '<'.code -> append("&lt;")
+                '>'.code -> append("&gt;")
+                '"'.code -> append("&quot;")
+                '\''.code -> append("&apos;")
+                0x9, 0xA, 0xD, in 0x20..0xD7FF, in 0xE000..0xFFFD, in 0x10000..0x10FFFF -> appendCodePoint(it)
+            }
         }
     }
 
@@ -662,6 +692,8 @@ private const val MAX_HTTP_HEADER_BYTES = 32_768
 private const val MAX_HTTP_LINE_BYTES = 8_192
 private const val HTTP_TIMEOUT_MS = 8_000
 private const val POLL_INTERVAL_MS = 1_000L
+private const val IDLE_POLL_INTERVAL_MS = 5_000L
+private const val VOLUME_POLL_INTERVAL_MS = 15_000L
 private const val MAX_CONSECUTIVE_POLL_ERRORS = 5
 
 internal data class SonosZone(

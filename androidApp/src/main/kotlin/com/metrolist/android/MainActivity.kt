@@ -1,5 +1,6 @@
 package com.metrolist.android
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -9,44 +10,6 @@ import android.os.SystemClock
 import android.os.Trace
 import android.util.Log
 import androidx.activity.ComponentActivity
-import android.graphics.Bitmap
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
-import androidx.core.content.ContextCompat
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Arrangement
@@ -147,6 +110,8 @@ class MainActivity : ComponentActivity() {
         const val ACTION_LISTEN_TOGETHER = "com.metrolist.music.action.LISTEN_TOGETHER"
         const val ACTION_LIBRARY = "com.metrolist.music.action.LIBRARY"
         const val ACTION_UPDATES = "com.metrolist.music.action.UPDATES"
+        const val EXTRA_UPDATE_INSTALL_ERROR = "update_install_error"
+        const val EXTRA_UPDATE_INSTALL_ATTEMPT = "update_install_attempt"
         const val ACTION_LOGIN = "com.metrolist.music.action.LOGIN"
         const val ACTION_BACKUP_RESTORE = "com.metrolist.music.action.BACKUP_RESTORE"
         const val ACTION_RECOGNITION = "com.metrolist.music.action.RECOGNITION"
@@ -170,6 +135,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var startupPresentation: StartupPresentation
     private var startupTraceOpen = false
 
+    // Startup tracing must work before the debug Timber tree is installed.
+    @SuppressLint("LogNotTimber")
     override fun onCreate(savedInstanceState: Bundle?) {
         val app = application as App
         val recovery = app.recovery
@@ -346,7 +313,6 @@ class MainActivity : ComponentActivity() {
             ) {
                 val app = application as App
                 var onboardingComplete by remember { mutableStateOf(app.onboardingManager.isComplete) }
-                var showPremiumSplash by rememberSaveable { mutableStateOf(true) }
                 Box(Modifier.fillMaxSize().onGloballyPositioned { startupPresentation.contentLaidOut = true }) {
                     if (onboardingComplete) {
                         MetrolistApp(
@@ -382,12 +348,6 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                         }
-                    }
-                    if (showPremiumSplash) {
-                        TgVoxPremiumSplashOverlay(
-                            appName = "TG VOX",
-                            onFinished = { showPremiumSplash = false },
-                        )
                     }
                 }
             }
@@ -447,186 +407,6 @@ class MainActivity : ComponentActivity() {
         if (DiscordLoginFlow.handleCallback(callback) && intent === callback) {
             incomingIntentState.value = null
             setIntent(Intent(this, MainActivity::class.java))
-        }
-    }
-}
-
-// TGVOX_SPLASH_V2
-@Composable
-private fun TgVoxPremiumSplashOverlay(
-    appName: String,
-    onFinished: () -> Unit,
-) {
-    val context = LocalContext.current
-    var logoBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
-    val progress = remember { Animatable(0f) }
-
-    LaunchedEffect(Unit) {
-        logoBitmap =
-            withContext(Dispatchers.Default) {
-                runCatching {
-                    val drawable =
-                        ContextCompat.getDrawable(context, R.mipmap.ic_launcher)
-                            ?: context.packageManager.getApplicationIcon(context.packageName)
-                    val sizePx = 256
-                    val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
-                    val androidCanvas = android.graphics.Canvas(bitmap)
-                    drawable.setBounds(0, 0, sizePx, sizePx)
-                    drawable.draw(androidCanvas)
-                    bitmap.asImageBitmap()
-                }.getOrNull()
-            }
-        delay(90L)
-        progress.animateTo(
-            targetValue = 1f,
-            animationSpec = tween(durationMillis = 2450, easing = LinearEasing),
-        )
-        onFinished()
-    }
-
-    val metrics = remember { FloatArray(2) }
-    val interactionSource = remember { MutableInteractionSource() }
-
-    Box(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .zIndex(99f)
-                .graphicsLayer {
-                    val t = progress.value
-                    val exitEase = FastOutSlowInEasing.transform(((t - 0.86f) / 0.14f).coerceIn(0f, 1f))
-                    alpha = 1f - exitEase
-                    val exitScale = 1f + 0.025f * exitEase
-                    scaleX = exitScale
-                    scaleY = exitScale
-                }.background(Color.Black)
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = null,
-                    onClick = {},
-                ),
-        contentAlignment = Alignment.Center,
-    ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val t = progress.value
-            if (t <= 0.58f) {
-                val center = Offset(size.width / 2f, size.height / 2f)
-                val dotAppear = FastOutSlowInEasing.transform((t / 0.14f).coerceIn(0f, 1f))
-                val orbitSpin = FastOutSlowInEasing.transform(((t - 0.02f) / 0.42f).coerceIn(0f, 1f))
-                val converge = FastOutSlowInEasing.transform(((t - 0.24f) / 0.20f).coerceIn(0f, 1f))
-                val dotFadeOut = 1f - FastOutSlowInEasing.transform(((t - 0.35f) / 0.10f).coerceIn(0f, 1f))
-                val dotAlpha = dotAppear * dotFadeOut
-
-                val orbitPx = 46.dp.toPx() * (0.65f + 0.35f * dotAppear) * (1f - converge)
-                val dotRadius = 6.2.dp.toPx() * (0.45f + 0.55f * dotAppear) * (1f - 0.30f * converge)
-                val baseAngle = -35f + orbitSpin * 400f
-
-                if (dotAlpha > 0.01f) {
-                    val arcSpan = (54f * orbitSpin * (1f - converge)).coerceAtLeast(0f)
-                    for (i in 0 until 3) {
-                        val headDeg = baseAngle + i * 120f
-                        if (arcSpan > 2f && orbitPx > 3.dp.toPx()) {
-                            drawArc(
-                                color = Color.White.copy(alpha = 0.34f * dotAlpha * (1f - converge)),
-                                startAngle = headDeg - arcSpan,
-                                sweepAngle = arcSpan,
-                                useCenter = false,
-                                topLeft = Offset(center.x - orbitPx, center.y - orbitPx),
-                                size = Size(orbitPx * 2f, orbitPx * 2f),
-                                style = Stroke(width = 2.4.dp.toPx(), cap = StrokeCap.Round),
-                            )
-                        }
-                        val rad = headDeg * (PI / 180.0)
-                        val pos =
-                            Offset(
-                                x = center.x + (orbitPx * cos(rad)).toFloat(),
-                                y = center.y + (orbitPx * sin(rad)).toFloat(),
-                            )
-                        drawCircle(
-                            color = Color.White.copy(alpha = 0.18f * dotAlpha),
-                            radius = dotRadius * 2.15f,
-                            center = pos,
-                        )
-                        drawCircle(
-                            color = Color.White.copy(alpha = dotAlpha),
-                            radius = dotRadius,
-                            center = pos,
-                        )
-                    }
-                }
-
-                val ringT = ((t - 0.35f) / 0.22f).coerceIn(0f, 1f)
-                if (ringT > 0.01f && ringT < 0.99f) {
-                    val ringEase = FastOutSlowInEasing.transform(ringT)
-                    drawCircle(
-                        color = Color.White.copy(alpha = 0.32f * (1f - ringEase)),
-                        radius = 16.dp.toPx() + 56.dp.toPx() * ringEase,
-                        center = center,
-                        style = Stroke(width = 2.dp.toPx() * (1f - 0.6f * ringEase)),
-                    )
-                }
-            }
-        }
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier =
-                Modifier.onGloballyPositioned { coords ->
-                    metrics[0] = coords.size.width.toFloat()
-                },
-        ) {
-            Box(
-                modifier =
-                    Modifier
-                        .size(72.dp)
-                        .onGloballyPositioned { coords ->
-                            metrics[1] = coords.size.width.toFloat()
-                        }.graphicsLayer {
-                            val t = progress.value
-                            val logoReveal = FastOutSlowInEasing.transform(((t - 0.36f) / 0.20f).coerceIn(0f, 1f))
-                            val slideLeft = FastOutSlowInEasing.transform(((t - 0.56f) / 0.22f).coerceIn(0f, 1f))
-                            val centerOffset = ((metrics[0] - metrics[1]) * 0.5f).coerceAtLeast(0f)
-                            val popScale =
-                                if (logoReveal <= 0f) {
-                                    0.38f
-                                } else {
-                                    0.38f + 0.62f * logoReveal + 0.04f * sin(logoReveal * PI.toFloat())
-                                }
-                            alpha = logoReveal
-                            scaleX = popScale
-                            scaleY = popScale
-                            translationX = (1f - slideLeft) * centerOffset
-                        }.clip(CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                val bmp = logoBitmap
-                if (bmp != null) {
-                    Image(
-                        bitmap = bmp,
-                        contentDescription = appName,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize().clip(CircleShape),
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(16.dp))
-
-            Text(
-                text = appName,
-                color = Color.White,
-                fontSize = 31.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.5.sp,
-                maxLines = 1,
-                modifier =
-                    Modifier.graphicsLayer {
-                        val t = progress.value
-                        val wordReveal = FastOutSlowInEasing.transform(((t - 0.58f) / 0.20f).coerceIn(0f, 1f))
-                        alpha = wordReveal
-                        translationX = (1f - wordReveal) * (-18.dp.toPx())
-                    },
-            )
         }
     }
 }

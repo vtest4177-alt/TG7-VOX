@@ -97,8 +97,11 @@ import com.metrolist.shared.settings.PlayerBackgroundStyle
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.components.ContainedLoadingIndicator
 import com.metrolist.shared.ui.components.LiquidBackground
+import com.metrolist.shared.ui.components.PlayerControlColors
 import com.metrolist.shared.ui.components.lyrics.LyricsContrastScrim
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
+import com.metrolist.shared.ui.navigation.widthBreakpoint
 import com.metrolist.shared.ui.player.PlayerGradientBackground
 import com.metrolist.shared.ui.theme.getGradientColors
 import com.metrolist.shared.ui.utils.ArtworkBlurStyle
@@ -228,14 +231,11 @@ fun FullscreenPlayerView(
             modifier = Modifier.fillMaxSize().windowInsetsPadding(captionInsets),
         ) {
             val availableWidth = maxWidth
-            val widthClass = currentWindowAdaptiveInfoV2().windowSizeClass.minWidthDp
             val preferredWidth =
-                if (widthClass < 600) {
-                    320.dp
-                } else if (widthClass < 840) {
-                    360.dp
-                } else {
-                    420.dp
+                when (AdaptiveWidthBreakpoint.of(currentWindowAdaptiveInfoV2().windowSizeClass.minWidthDp.dp)) {
+                    AdaptiveWidthBreakpoint.COMPACT -> 320.dp
+                    AdaptiveWidthBreakpoint.MEDIUM -> 360.dp
+                    else -> 420.dp
                 }
             val queueDrawerOpen = UiState.showPersistentPlayerDrawer
             SideEffect {
@@ -243,7 +243,7 @@ fun FullscreenPlayerView(
                     UiState.playerPanels.canShowBoth = availableWidth - preferredWidth > 900.dp
                 }
             }
-            val dockQueue = availableWidth >= 760.dp
+            val dockQueue = availableWidth.widthBreakpoint >= AdaptiveWidthBreakpoint.EXPANDED
             val queueDrawerWidth =
                 if (queueDrawerOpen) {
                     minOf(preferredWidth, if (dockQueue) availableWidth - 480.dp else availableWidth)
@@ -261,14 +261,17 @@ fun FullscreenPlayerView(
                 val isWide = maxWidth >= 760.dp
 
                 val content = @Composable {
-                    FullscreenContentLayout(
-                        currentTrack = currentTrack,
-                        isPlaying = isPlaying,
-                        availableHeight = maxHeight,
-                        isWide = isWide,
-                        toggleWindowFullscreen = toggleFullscreen,
-                        closeExpandedPlayer = ::closeExpandedPlayer,
-                    )
+                    // Non-solid backdrops are dark even in light theme; iconTint already tracks that.
+                    PlayerControlColors(darkBackdrop = iconTint.luminance() > 0.5f) {
+                        FullscreenContentLayout(
+                            currentTrack = currentTrack,
+                            isPlaying = isPlaying,
+                            availableHeight = maxHeight,
+                            isWide = isWide,
+                            toggleWindowFullscreen = toggleFullscreen,
+                            closeExpandedPlayer = ::closeExpandedPlayer,
+                        )
+                    }
                 }
 
                 val closeButton = @Composable {

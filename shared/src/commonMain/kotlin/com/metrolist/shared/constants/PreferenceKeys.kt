@@ -11,6 +11,8 @@ val TokenLoginWarningDismissedKey = "tokenLoginWarningDismissed"
 val SupportPromptDismissedKey = "supportPromptDismissed"
 val SupportPromptLaunchesKey = "supportPromptLaunches"
 val SupportPromptLaunchThresholdKey = "supportPromptLaunchThreshold"
+val DelegatedSessionIdKey = "delegatedSessionId"
+val DelegatedSessionDataSyncIdKey = "delegatedSessionDataSyncId"
 
 val DiscordPendingAuthSessionKey = "discordPendingAuthSession"
 val DiscordAlbumTemplateKey = "discordAlbumTemplate"
@@ -53,6 +55,7 @@ val IosOnboardingCompleteKey = "iosOnboardingComplete"
 val AndroidActiveFontIdKey = "androidActiveFontId"
 val DensityScaleKey = "density_scale_factor"
 val EnableLandscapeScalingKey = "enableLandscapeScaling"
+val MultilineSongTitlesKey = "multilineSongTitles"
 val ForceBottomNavBarKey = "forceBottomNavBar"
 val SlimNavBarKey = "slimNavBar"
 val FloatingNavBarKey = "floatingNavBar"
@@ -74,7 +77,10 @@ val ExpressiveMiniPlayerCookieArtworkKey = "expressiveMiniPlayerCookieArtwork"
 val ExpressiveMiniPlayerShapeMotionKey = "expressiveMiniPlayerShapeMotion"
 val GlobalLyricsOffsetMsKey = "globalLyricsOffsetMs"
 val ShowLyricsOnPlayerKey = "showLyricsOnPlayer"
+val PlayerActionsAtBottomKey = "playerActionsAtBottom"
+val MonochromePlayerControlsKey = "monochromePlayerControls"
 val ActiveLyricsTextPositionKey = "activeLyricsTextPosition"
+val ActiveLyricsAboveArtworkKey = "activeLyricsAboveArtwork"
 val LyricsActiveByRealTimingKey = "lyricsActiveByRealTiming"
 val LyricsProgressiveBlurKey = "lyricsProgressiveBlur"
 val LyricsOpenRouterOAuthKey = "lyricsOpenRouterOAuthKey"
@@ -103,6 +109,7 @@ val SpeedDialSurprisePinnedKey = "speedDialSurprisePinned"
 val HideRecentSearchesKey = "hideRecentSearches"
 val RecentPlayedSearchSongsJsonKey = "recentPlayedSearchSongsJson"
 val PromptContinuePlaybackKey = "promptContinuePlayback"
+val ResumeOnOpenModeKey = "resumeOnOpenMode"
 val PendingContinuePlaybackKey = "pendingContinuePlayback"
 val VoiceSearchEnabledKey = "voiceSearchEnabled"
 val SentryEnabledKey = "sentryEnabled"
@@ -127,6 +134,7 @@ val ShowBottomNavLibraryKey = "showBottomNavLibrary"
 val AndroidAutoTargetPlaylistKey = "androidAutoTargetPlaylist"
 val AndroidAutoPinnedPlaylistsJsonKey = "androidAutoPinnedPlaylistsJson"
 val AndroidAutoPinnedPlaylistPlaybackModeKey = "androidAutoPinnedPlaylistPlaybackMode"
+val AndroidAutoSongPlaybackModeKey = "androidAutoSongPlaybackMode"
 val CarLightsEnabledKey = "carLightsEnabled"
 val CarLightsAutoConnectKey = "carLightsAutoConnect"
 val CarLightsDeviceAddressKey = "carLightsDeviceAddress"
@@ -212,6 +220,11 @@ enum class ArtistSortType {
     PLAY_TIME,
 }
 
+enum class AlbumFilter {
+    LIKED,
+    LIBRARY,
+}
+
 enum class AlbumSortType {
     CREATE_DATE,
     NAME,
@@ -231,6 +244,7 @@ enum class PlaylistSortType {
 
 val LibraryGridColumnsKey = "library_grid_columns"
 val WrappedCardDismissedYearKey = "wrapped_card_dismissed_year"
+val WrappedCardV141ResetKey = "wrapped_card_v141_reset"
 val LibraryPinchColumnsKey = "library_pinch_columns"
 val LikedSongSortKey = "likedSongSort"
 val LikedSongSortDirectionKey = "likedSongSortDirection"
@@ -248,6 +262,7 @@ val PlaylistCollectionSortingsKey = "playlistCollectionSortingsJson"
 
 val LibraryViewsByFilterKey = "library_views_by_filter"
 val LibrarySortingByFilterKey = "library_sorting_by_filter"
+val AlbumFilterKey = "albumFilter"
 val LibrarySortDirectionKey = "library_sort_direction"
 val GridItemSizeKey = "grid_item_size"
 
@@ -258,3 +273,4 @@ val AndroidStorageAuditLocationKey = "androidStorageAuditLocation"
 val AndroidLastTrackedPlaylistSyncKey = "androidLastTrackedPlaylistSync"
 val PlaybackClientStatsJsonKey = "playbackClientStatsJson"
 val PlaybackClientStatsLaunchesKey = "playbackClientStatsLaunches"
+val ShowTaskbarProgressKey = "showTaskbarProgress"

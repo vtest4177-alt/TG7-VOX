@@ -29,11 +29,13 @@ if [[ ! "$java_version" =~ ^25\.0\.([0-9]+)(\.([0-9]+))?(\+.*)?$ ]] ||
     fi
     export SDKMAN_CANDIDATES_API="${SDKMAN_CANDIDATES_API:-https://api.sdkman.io/2}"
     export SDKMAN_DIR="${SDKMAN_DIR:-$HOME/.sdkman}"
+    set +u
     # shellcheck source=/dev/null
     source "$HOME/.sdkman/bin/sdkman-init.sh"
     sdk install java 25.0.5.1+2-tem
     sdk use java 25.0.5.1+2-tem
     sdk default java 25.0.5.1+2-tem
+    set -u
 fi
 
 ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
@@ -60,6 +62,6 @@ yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 
     "platform-tools" \
     "build-tools;36.0.0" \
     "platforms;android-35" \
-    "platforms;android-37"
+    "platforms;android-37.2"
 
 printf '%s\n' "Dependencies installed."

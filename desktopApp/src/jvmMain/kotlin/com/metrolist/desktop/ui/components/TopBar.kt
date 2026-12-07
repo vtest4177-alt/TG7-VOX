@@ -100,6 +100,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -159,6 +160,8 @@ import com.metrolist.shared.generated.resources.errors
 import com.metrolist.shared.generated.resources.exit_fullscreen
 import com.metrolist.shared.generated.resources.expand
 import com.metrolist.shared.generated.resources.fullscreen
+import com.metrolist.shared.generated.resources.go_back
+import com.metrolist.shared.generated.resources.go_forward
 import com.metrolist.shared.generated.resources.loading
 import com.metrolist.shared.generated.resources.lyrics
 import com.metrolist.shared.generated.resources.menu_repeat_all
@@ -187,8 +190,10 @@ import com.metrolist.shared.model.previewThumbnailUrl
 import com.metrolist.shared.playlistimport.PlaylistImportProgressIndicator
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.settings.displayName
+import com.metrolist.shared.ui.components.PlayerControlColors
 import com.metrolist.shared.ui.components.playbackMarquee
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.metrolist.shared.ui.navigation.navigationPopupSource
 import com.metrolist.shared.ui.theme.uiEnhanced
 import com.metrolist.shared.ui.utils.DragScrollableColumn
@@ -211,11 +216,15 @@ fun DesktopWindowScope.CustomTitleBar(
     selectedNavIndex: Int = 0,
     hideSearch: Boolean = false,
     onRefresh: (() -> Unit)? = null,
+    canGoBack: Boolean,
+    canGoForward: Boolean,
+    onBack: () -> Unit,
+    onForward: () -> Unit,
 ) {
     var showAccountPanel by remember { mutableStateOf(false) }
 
     val adaptiveInfo = currentWindowAdaptiveInfoV2()
-    val isWindowTight = adaptiveInfo.windowSizeClass.minWidthDp < 960
+    val isWindowTight = AdaptiveWidthBreakpoint.of(adaptiveInfo.windowSizeClass.minWidthDp.dp) < AdaptiveWidthBreakpoint.LARGE
     val searchWidth =
         when {
             isWindowTight -> 280.dp
@@ -246,11 +255,11 @@ fun DesktopWindowScope.CustomTitleBar(
                 if (isMacOS) {
                     Spacer(Modifier.width(12.dp))
                 }
-                AccountMenuButton(
-                    showAccountMenu = showAccountPanel,
-                    onToggleAccountMenu = { showAccountPanel = !showAccountPanel },
-                    onDismissAccountMenu = { showAccountPanel = false },
-                    colorScheme = colorScheme,
+                TopBarNavigationButtons(
+                    canGoBack = canGoBack,
+                    canGoForward = canGoForward,
+                    onBack = onBack,
+                    onForward = onForward,
                 )
                 navItems()
                 DevtoolsButton(colorScheme)
@@ -281,8 +290,16 @@ fun DesktopWindowScope.CustomTitleBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.End,
             ) {
-                PlaylistImportProgressIndicator()
+                if (!UiState.showSettings) {
+                    PlaylistImportProgressIndicator()
+                }
                 ExpressiveDownloadIndicatorPill(colorScheme)
+                AccountMenuButton(
+                    showAccountMenu = showAccountPanel,
+                    onToggleAccountMenu = { showAccountPanel = !showAccountPanel },
+                    onDismissAccountMenu = { showAccountPanel = false },
+                    colorScheme = colorScheme,
+                )
             }
         }
     }
@@ -320,6 +337,10 @@ fun DesktopWindowScope.TopBarWithPlayer(
     toggleWindowFullscreen: () -> Unit,
     showSearchInTopBar: Boolean = true,
     onRefresh: (() -> Unit)? = null,
+    canGoBack: Boolean,
+    canGoForward: Boolean,
+    onBack: () -> Unit,
+    onForward: () -> Unit,
 ) {
     val currentTrack = PlayerState.currentTrack
     val isPlaying = PlayerState.isPlaying
@@ -338,7 +359,7 @@ fun DesktopWindowScope.TopBarWithPlayer(
 
     val adaptiveInfo =
         currentWindowAdaptiveInfoV2()
-    val isWindowTight = adaptiveInfo.windowSizeClass.minWidthDp < 960
+    val isWindowTight = AdaptiveWidthBreakpoint.of(adaptiveInfo.windowSizeClass.minWidthDp.dp) < AdaptiveWidthBreakpoint.LARGE
 
     val shuffleStateDescription =
         stringResource(if (PlayerState.shuffleEnabled) Res.string.menu_shuffle_on else Res.string.menu_shuffle_off)
@@ -367,11 +388,11 @@ fun DesktopWindowScope.TopBarWithPlayer(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                AccountMenuButton(
-                    showAccountMenu = showAccountPanel,
-                    onToggleAccountMenu = { showAccountPanel = !showAccountPanel },
-                    onDismissAccountMenu = { showAccountPanel = false },
-                    colorScheme = colorScheme,
+                TopBarNavigationButtons(
+                    canGoBack = canGoBack,
+                    canGoForward = canGoForward,
+                    onBack = onBack,
+                    onForward = onForward,
                 )
                 navItems()
                 DevtoolsButton(colorScheme)
@@ -394,138 +415,280 @@ fun DesktopWindowScope.TopBarWithPlayer(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    val controlsRow: @Composable () -> Unit = {
-                        Row(
-                            modifier = Modifier.width(if (isWindowTight) 128.dp else 280.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            if (!isWindowTight) {
-                                IconButton(
-                                    onClick = { PlayerState.toggleShuffle() },
-                                    modifier = Modifier.size(40.dp).semantics { stateDescription = shuffleStateDescription },
-                                    shapes = IconButtonDefaults.shapes(),
+                    PlayerControlColors {
+                        // Player controls read the monochrome scheme; navigation and search keep the app scheme.
+                        val colorScheme = MaterialTheme.colorScheme
+                        val controlsRow: @Composable () -> Unit = {
+                            Row(
+                                modifier = Modifier.width(if (isWindowTight) 128.dp else 280.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
+                                if (!isWindowTight) {
+                                    IconButton(
+                                        onClick = { PlayerState.toggleShuffle() },
+                                        modifier = Modifier.size(40.dp).semantics { stateDescription = shuffleStateDescription },
+                                        shapes = IconButtonDefaults.shapes(),
+                                    ) {
+                                        Icon(
+                                            MetrolistIcons.Rounded.Shuffle,
+                                            contentDescription = stringResource(Res.string.shuffle),
+                                            tint = if (PlayerState.shuffleEnabled) colorScheme.primary else colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+
+                                    Spacer(Modifier.width(4.dp))
+                                }
+
+                                FilledTonalButton(
+                                    onClick = { PlayerState.skipPrevious() },
+                                    shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(18.dp)),
+                                    interactionSource = backInteractionSource,
+                                    colors =
+                                        ButtonDefaults.filledTonalButtonColors(
+                                            containerColor = colorScheme.surfaceContainerHighest,
+                                            contentColor = colorScheme.onSurface,
+                                        ),
+                                    contentPadding = PaddingValues(horizontal = 0.dp),
+                                    modifier = Modifier.height(36.dp).width(36.dp),
                                 ) {
                                     Icon(
-                                        MetrolistIcons.Rounded.Shuffle,
-                                        contentDescription = stringResource(Res.string.shuffle),
-                                        tint = if (PlayerState.shuffleEnabled) colorScheme.primary else colorScheme.onSurfaceVariant,
+                                        MetrolistIcons.Rounded.SkipPrevious,
+                                        stringResource(Res.string.previous),
                                         modifier = Modifier.size(18.dp),
                                     )
                                 }
 
                                 Spacer(Modifier.width(4.dp))
-                            }
 
-                            FilledTonalButton(
-                                onClick = { PlayerState.skipPrevious() },
-                                shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(18.dp)),
-                                interactionSource = backInteractionSource,
-                                colors =
-                                    ButtonDefaults.filledTonalButtonColors(
-                                        containerColor = colorScheme.surfaceContainerHighest,
-                                        contentColor = colorScheme.onSurface,
-                                    ),
-                                contentPadding = PaddingValues(horizontal = 0.dp),
-                                modifier = Modifier.height(36.dp).width(36.dp),
-                            ) {
-                                Icon(
-                                    MetrolistIcons.Rounded.SkipPrevious,
-                                    stringResource(Res.string.previous),
-                                    modifier = Modifier.size(18.dp),
-                                )
-                            }
-
-                            Spacer(Modifier.width(4.dp))
-
-                            FilledTonalButton(
-                                onClick = { PlayerState.togglePlay() },
-                                shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(18.dp)),
-                                interactionSource = playPauseInteractionSource,
-                                colors =
-                                    ButtonDefaults.filledTonalButtonColors(
-                                        containerColor = colorScheme.primary,
-                                        contentColor = colorScheme.onPrimary,
-                                    ),
-                                contentPadding = PaddingValues(horizontal = if (isWindowTight) 8.dp else 16.dp),
-                                modifier = Modifier.height(36.dp).weight(1f),
-                            ) {
-                                Row(
-                                    horizontalArrangement = Arrangement.Center,
-                                    verticalAlignment = Alignment.CenterVertically,
+                                FilledTonalButton(
+                                    onClick = { PlayerState.togglePlay() },
+                                    shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(18.dp)),
+                                    interactionSource = playPauseInteractionSource,
+                                    colors =
+                                        ButtonDefaults.filledTonalButtonColors(
+                                            containerColor = colorScheme.primary,
+                                            contentColor = colorScheme.onPrimary,
+                                        ),
+                                    contentPadding = PaddingValues(horizontal = if (isWindowTight) 8.dp else 16.dp),
+                                    modifier = Modifier.height(36.dp).weight(1f),
                                 ) {
-                                    val loadingText = stringResource(Res.string.loading)
-                                    if (PlayerState.isPlaybackLoading) {
-                                        LoadingIndicator(
-                                            modifier =
-                                                Modifier.size(18.dp).semantics {
-                                                    contentDescription = loadingText
+                                    Row(
+                                        horizontalArrangement = Arrangement.Center,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        val loadingText = stringResource(Res.string.loading)
+                                        if (PlayerState.isPlaybackLoading) {
+                                            LoadingIndicator(
+                                                modifier =
+                                                    Modifier.size(18.dp).semantics {
+                                                        contentDescription = loadingText
+                                                    },
+                                                color = LocalContentColor.current,
+                                            )
+                                        } else {
+                                            Icon(
+                                                if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
+                                                if (isWindowTight) {
+                                                    stringResource(
+                                                        if (isPlaying) Res.string.pause else Res.string.play,
+                                                    )
+                                                } else {
+                                                    null
                                                 },
-                                            color = LocalContentColor.current,
-                                        )
-                                    } else {
-                                        Icon(
-                                            if (isPlaying) MetrolistIcons.Rounded.Pause else MetrolistIcons.Rounded.PlayArrow,
-                                            if (isWindowTight) {
-                                                stringResource(
-                                                    if (isPlaying) Res.string.pause else Res.string.play,
-                                                )
-                                            } else {
-                                                null
-                                            },
-                                            modifier = Modifier.size(18.dp),
-                                        )
+                                                modifier = Modifier.size(18.dp),
+                                            )
+                                        }
+                                        if (!isWindowTight && !PlayerState.isPlaybackLoading) {
+                                            Spacer(Modifier.width(6.dp))
+                                            Text(
+                                                if (isPlaying) {
+                                                    stringResource(Res.string.pause)
+                                                } else {
+                                                    stringResource(Res.string.play)
+                                                },
+                                                style = MaterialTheme.typography.labelMedium,
+                                                fontWeight = FontWeight.SemiBold,
+                                                maxLines = 1,
+                                            )
+                                        }
                                     }
-                                    if (!isWindowTight && !PlayerState.isPlaybackLoading) {
-                                        Spacer(Modifier.width(6.dp))
-                                        Text(
-                                            if (isPlaying) {
-                                                stringResource(Res.string.pause)
+                                }
+
+                                Spacer(Modifier.width(4.dp))
+
+                                FilledTonalButton(
+                                    onClick = { PlayerState.skipNext() },
+                                    shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(18.dp)),
+                                    interactionSource = nextInteractionSource,
+                                    colors =
+                                        ButtonDefaults.filledTonalButtonColors(
+                                            containerColor = colorScheme.surfaceContainerHighest,
+                                            contentColor = colorScheme.onSurface,
+                                        ),
+                                    contentPadding = PaddingValues(horizontal = 0.dp),
+                                    modifier = Modifier.height(36.dp).width(36.dp),
+                                ) {
+                                    Icon(MetrolistIcons.Rounded.SkipNext, stringResource(Res.string.next), modifier = Modifier.size(18.dp))
+                                }
+
+                                if (!isWindowTight) {
+                                    Spacer(Modifier.width(4.dp))
+
+                                    IconButton(
+                                        onClick = { PlayerState.cycleRepeatMode() },
+                                        modifier = Modifier.size(40.dp).semantics { stateDescription = repeatStateDescription },
+                                        shapes = IconButtonDefaults.shapes(),
+                                    ) {
+                                        Icon(
+                                            if (PlayerState.repeatMode == RepeatMode.ONE) {
+                                                MetrolistIcons.Rounded.RepeatOne
                                             } else {
-                                                stringResource(Res.string.play)
+                                                MetrolistIcons.Rounded.Repeat
                                             },
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.SemiBold,
-                                            maxLines = 1,
+                                            contentDescription = stringResource(Res.string.repeat),
+                                            tint =
+                                                if (PlayerState.repeatMode != RepeatMode.OFF) {
+                                                    colorScheme.primary
+                                                } else {
+                                                    colorScheme.onSurfaceVariant
+                                                },
+                                            modifier = Modifier.size(18.dp),
                                         )
                                     }
                                 }
                             }
+                        }
 
-                            Spacer(Modifier.width(4.dp))
-
-                            FilledTonalButton(
-                                onClick = { PlayerState.skipNext() },
-                                shapes = ButtonDefaults.shapes(shape = RoundedCornerShape(18.dp)),
-                                interactionSource = nextInteractionSource,
+                        val songCard: @Composable () -> Unit = {
+                            val expandLabel = stringResource(Res.string.expand)
+                            Card(
+                                shape = RoundedCornerShape(16.dp),
                                 colors =
-                                    ButtonDefaults.filledTonalButtonColors(
-                                        containerColor = colorScheme.surfaceContainerHighest,
-                                        contentColor = colorScheme.onSurface,
+                                    CardDefaults.cardColors(
+                                        containerColor = colorScheme.primaryContainer.copy(alpha = 0.9f),
                                     ),
-                                contentPadding = PaddingValues(horizontal = 0.dp),
-                                modifier = Modifier.height(36.dp).width(36.dp),
+                                modifier = Modifier.weight(1.5f),
                             ) {
-                                Icon(MetrolistIcons.Rounded.SkipNext, stringResource(Res.string.next), modifier = Modifier.size(18.dp))
+                                Column {
+                                    Row(
+                                        modifier =
+                                            Modifier.padding(
+                                                start = 8.dp,
+                                                end = 8.dp,
+                                                top = 8.dp,
+                                                bottom = 4.dp,
+                                            ),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        DesktopPlayerVisibility(visible = !PlayerState.isExpanded) {
+                                            Box(
+                                                modifier =
+                                                    Modifier
+                                                        .songThumbSize(
+                                                            currentTrack,
+                                                            32.dp,
+                                                        ).clip(RoundedCornerShape(uiEnhanced(4.dp, 8.dp)))
+                                                        .clickable(role = Role.Button, onClick = PlayerState::enterExpanded)
+                                                        .semantics { contentDescription = expandLabel },
+                                            ) {
+                                                AsyncImage(
+                                                    url = PlayerState.currentArtworkUrl ?: "",
+                                                    artworkPreview = PlayerState.artworkPreview,
+                                                    modifier =
+                                                        Modifier
+                                                            .fillMaxSize()
+                                                            .desktopPlayerArtwork(currentTrack.id),
+                                                )
+                                            }
+                                        }
+                                        Column(
+                                            modifier = Modifier.weight(1f),
+                                            verticalArrangement = Arrangement.Center,
+                                        ) {
+                                            Text(
+                                                currentTrack.title,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                fontWeight = FontWeight.SemiBold,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                color = colorScheme.onPrimaryContainer,
+                                                modifier =
+                                                    Modifier.playbackMarquee(
+                                                        iterations = if (UiState.videoFullscreenObscuresPlayer) 0 else 1,
+                                                    ),
+                                            )
+                                            Text(
+                                                currentTrack.artists.joinToString { it.displayName },
+                                                style = MaterialTheme.typography.labelSmall,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                color = colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
+                                                modifier =
+                                                    Modifier.playbackMarquee(
+                                                        iterations = if (UiState.videoFullscreenObscuresPlayer) 0 else 1,
+                                                    ),
+                                            )
+                                        }
+                                    }
+                                    TopBarPlaybackProgress(colorScheme.onPrimaryContainer)
+                                }
                             }
+                        }
 
-                            if (!isWindowTight) {
-                                Spacer(Modifier.width(4.dp))
-
+                        val actionButtons: @Composable () -> Unit = {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                val isLyricsOpen = UiState.showLyricsDrawer
                                 IconButton(
-                                    onClick = { PlayerState.cycleRepeatMode() },
-                                    modifier = Modifier.size(40.dp).semantics { stateDescription = repeatStateDescription },
+                                    onClick = {
+                                        LyricsState.toggleLyricsDrawer()
+                                    },
+                                    modifier = Modifier.size(40.dp),
                                     shapes = IconButtonDefaults.shapes(),
                                 ) {
                                     Icon(
-                                        if (PlayerState.repeatMode == RepeatMode.ONE) {
-                                            MetrolistIcons.Rounded.RepeatOne
-                                        } else {
-                                            MetrolistIcons.Rounded.Repeat
-                                        },
-                                        contentDescription = stringResource(Res.string.repeat),
+                                        MetrolistIcons.Outlined.FormatAlignCenter,
+                                        contentDescription = stringResource(Res.string.lyrics),
+                                        tint = if (isLyricsOpen) colorScheme.primary else colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+
+                                val isQueueOpen = UiState.showPersistentPlayerDrawer
+                                IconButton(
+                                    onClick = UiState::togglePersistentPlayerDrawer,
+                                    modifier = Modifier.size(40.dp),
+                                    shapes = IconButtonDefaults.shapes(),
+                                ) {
+                                    Icon(
+                                        MetrolistIcons.AutoMirrored.Outlined.QueueMusic,
+                                        contentDescription = stringResource(Res.string.queue),
+                                        tint = if (isQueueOpen) colorScheme.primary else colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+
+                                val isDeviceConnectActive =
+                                    UiState.showDeviceConnectPanel || deviceConnectState.sessionId != null
+                                IconButton(
+                                    onClick = UiState::toggleDeviceConnectPanel,
+                                    modifier = Modifier.size(40.dp),
+                                    shapes = IconButtonDefaults.shapes(),
+                                ) {
+                                    Icon(
+                                        imageVector =
+                                            if (isDeviceConnectActive) {
+                                                MetrolistIcons.Filled.Devices
+                                            } else {
+                                                MetrolistIcons.Outlined.Devices
+                                            },
+                                        contentDescription = stringResource(Res.string.device_connect_title),
                                         tint =
-                                            if (PlayerState.repeatMode != RepeatMode.OFF) {
+                                            if (isDeviceConnectActive) {
                                                 colorScheme.primary
                                             } else {
                                                 colorScheme.onSurfaceVariant
@@ -533,186 +696,48 @@ fun DesktopWindowScope.TopBarWithPlayer(
                                         modifier = Modifier.size(18.dp),
                                     )
                                 }
-                            }
-                        }
-                    }
 
-                    val songCard: @Composable () -> Unit = {
-                        val expandLabel = stringResource(Res.string.expand)
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors =
-                                CardDefaults.cardColors(
-                                    containerColor = colorScheme.primaryContainer.copy(alpha = 0.9f),
-                                ),
-                            modifier = Modifier.weight(1.5f),
-                        ) {
-                            Column {
-                                Row(
-                                    modifier =
-                                        Modifier.padding(
-                                            start = 8.dp,
-                                            end = 8.dp,
-                                            top = 8.dp,
-                                            bottom = 4.dp,
-                                        ),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                IconButton(
+                                    onClick = toggleWindowFullscreen,
+                                    modifier = Modifier.size(40.dp),
+                                    shapes = IconButtonDefaults.shapes(),
                                 ) {
-                                    DesktopPlayerVisibility(visible = !PlayerState.isExpanded) {
-                                        Box(
-                                            modifier =
-                                                Modifier
-                                                    .songThumbSize(
-                                                        currentTrack,
-                                                        32.dp,
-                                                    ).clip(RoundedCornerShape(uiEnhanced(4.dp, 8.dp)))
-                                                    .clickable(role = Role.Button, onClick = PlayerState::enterExpanded)
-                                                    .semantics { contentDescription = expandLabel },
-                                        ) {
-                                            AsyncImage(
-                                                url = PlayerState.currentArtworkUrl ?: "",
-                                                artworkPreview = PlayerState.artworkPreview,
-                                                modifier =
-                                                    Modifier
-                                                        .fillMaxSize()
-                                                        .desktopPlayerArtwork(currentTrack.id),
-                                            )
-                                        }
-                                    }
-                                    Column(
-                                        modifier = Modifier.weight(1f),
-                                        verticalArrangement = Arrangement.Center,
-                                    ) {
-                                        Text(
-                                            currentTrack.title,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            fontWeight = FontWeight.SemiBold,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            color = colorScheme.onPrimaryContainer,
-                                            modifier =
-                                                Modifier.playbackMarquee(
-                                                    iterations = if (UiState.videoFullscreenObscuresPlayer) 0 else 1,
-                                                ),
-                                        )
-                                        Text(
-                                            currentTrack.artists.joinToString { it.displayName },
-                                            style = MaterialTheme.typography.labelSmall,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            color = colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
-                                            modifier =
-                                                Modifier.playbackMarquee(
-                                                    iterations = if (UiState.videoFullscreenObscuresPlayer) 0 else 1,
-                                                ),
-                                        )
-                                    }
+                                    Icon(
+                                        imageVector =
+                                            if (UiState.isPlayerExpanded) {
+                                                MetrolistIcons.Outlined.FullscreenExit
+                                            } else {
+                                                MetrolistIcons.Outlined.Fullscreen
+                                            },
+                                        contentDescription =
+                                            if (UiState.isPlayerExpanded) {
+                                                stringResource(
+                                                    Res.string.exit_fullscreen,
+                                                )
+                                            } else {
+                                                stringResource(Res.string.fullscreen)
+                                            },
+                                        tint = colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(18.dp),
+                                    )
                                 }
-                                TopBarPlaybackProgress(colorScheme.onPrimaryContainer)
                             }
                         }
-                    }
 
-                    val actionButtons: @Composable () -> Unit = {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            val isLyricsOpen = UiState.showLyricsDrawer
-                            IconButton(
-                                onClick = {
-                                    LyricsState.toggleLyricsDrawer()
-                                },
-                                modifier = Modifier.size(40.dp),
-                                shapes = IconButtonDefaults.shapes(),
-                            ) {
-                                Icon(
-                                    MetrolistIcons.Outlined.FormatAlignCenter,
-                                    contentDescription = stringResource(Res.string.lyrics),
-                                    tint = if (isLyricsOpen) colorScheme.primary else colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp),
-                                )
+                        if (swapControls) {
+                            songCard()
+                            if (!isListenTogetherGuest) {
+                                controlsRow()
                             }
-
-                            val isQueueOpen = UiState.showPersistentPlayerDrawer
-                            IconButton(
-                                onClick = UiState::togglePersistentPlayerDrawer,
-                                modifier = Modifier.size(40.dp),
-                                shapes = IconButtonDefaults.shapes(),
-                            ) {
-                                Icon(
-                                    MetrolistIcons.AutoMirrored.Outlined.QueueMusic,
-                                    contentDescription = stringResource(Res.string.queue),
-                                    tint = if (isQueueOpen) colorScheme.primary else colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp),
-                                )
+                            actionButtons()
+                        } else {
+                            if (!isListenTogetherGuest) {
+                                controlsRow()
                             }
-
-                            val isDeviceConnectActive =
-                                UiState.showDeviceConnectPanel || deviceConnectState.sessionId != null
-                            IconButton(
-                                onClick = UiState::toggleDeviceConnectPanel,
-                                modifier = Modifier.size(40.dp),
-                                shapes = IconButtonDefaults.shapes(),
-                            ) {
-                                Icon(
-                                    imageVector =
-                                        if (isDeviceConnectActive) {
-                                            MetrolistIcons.Filled.Devices
-                                        } else {
-                                            MetrolistIcons.Outlined.Devices
-                                        },
-                                    contentDescription = stringResource(Res.string.device_connect_title),
-                                    tint =
-                                        if (isDeviceConnectActive) {
-                                            colorScheme.primary
-                                        } else {
-                                            colorScheme.onSurfaceVariant
-                                        },
-                                    modifier = Modifier.size(18.dp),
-                                )
-                            }
-
-                            IconButton(
-                                onClick = toggleWindowFullscreen,
-                                modifier = Modifier.size(40.dp),
-                                shapes = IconButtonDefaults.shapes(),
-                            ) {
-                                Icon(
-                                    imageVector =
-                                        if (UiState.isPlayerExpanded) {
-                                            MetrolistIcons.Outlined.FullscreenExit
-                                        } else {
-                                            MetrolistIcons.Outlined.Fullscreen
-                                        },
-                                    contentDescription =
-                                        if (UiState.isPlayerExpanded) {
-                                            stringResource(
-                                                Res.string.exit_fullscreen,
-                                            )
-                                        } else {
-                                            stringResource(Res.string.fullscreen)
-                                        },
-                                    tint = colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                            }
+                            songCard()
+                            Spacer(Modifier.width(4.dp))
+                            actionButtons()
                         }
-                    }
-
-                    if (swapControls) {
-                        songCard()
-                        if (!isListenTogetherGuest) {
-                            controlsRow()
-                        }
-                        actionButtons()
-                    } else {
-                        if (!isListenTogetherGuest) {
-                            controlsRow()
-                        }
-                        songCard()
-                        Spacer(Modifier.width(4.dp))
-                        actionButtons()
                     }
                 }
             } else {
@@ -724,8 +749,16 @@ fun DesktopWindowScope.TopBarWithPlayer(
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PlaylistImportProgressIndicator()
+                if (!UiState.showSettings) {
+                    PlaylistImportProgressIndicator()
+                }
                 ExpressiveDownloadIndicatorPill(colorScheme)
+                AccountMenuButton(
+                    showAccountMenu = showAccountPanel,
+                    onToggleAccountMenu = { showAccountPanel = !showAccountPanel },
+                    onDismissAccountMenu = { showAccountPanel = false },
+                    colorScheme = colorScheme,
+                )
             }
         }
     }
@@ -763,6 +796,54 @@ fun TopBarRefreshButton(onRefresh: (() -> Unit)?) {
             contentDescription = stringResource(Res.string.refresh),
             modifier = Modifier.size(20.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun TopBarNavigationButtons(
+    canGoBack: Boolean,
+    canGoForward: Boolean,
+    onBack: () -> Unit,
+    onForward: () -> Unit,
+) {
+    TopBarNavigationButton(
+        icon = MetrolistIcons.AutoMirrored.Filled.ArrowBack,
+        contentDescription = stringResource(Res.string.go_back),
+        enabled = canGoBack,
+        onClick = onBack,
+    )
+    TopBarNavigationButton(
+        icon = MetrolistIcons.AutoMirrored.Filled.ArrowForward,
+        contentDescription = stringResource(Res.string.go_forward),
+        enabled = canGoForward,
+        onClick = onForward,
+    )
+}
+
+@Composable
+private fun TopBarNavigationButton(
+    icon: ImageVector,
+    contentDescription: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    IconButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.size(40.dp),
+        shapes = IconButtonDefaults.shapes(),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = contentDescription,
+            modifier = Modifier.size(20.dp),
+            tint =
+                if (enabled) {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                },
         )
     }
 }
@@ -1354,7 +1435,7 @@ fun ExpressiveDownloadIndicatorPill(
                                     Text(
                                         songTitle,
                                         style = MaterialTheme.typography.bodySmall,
-                                        maxLines = 1,
+                                        maxLines = if (Settings.shared.multilineSongTitles) 3 else 1,
                                         overflow = TextOverflow.Ellipsis,
                                         color = colorScheme.onSurface,
                                         modifier = Modifier.weight(1f),
