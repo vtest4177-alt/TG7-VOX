@@ -796,7 +796,7 @@ fun UpdateDetailsScreen(
                         stringResource(if (crashRecovery) Res.string.crash_updates_changelog else Res.string.updates_changelog),
                         style = MaterialTheme.typography.headlineLarge,
                     )
-                    GitHubMarkdown(release.body.orEmpty())
+                    GitHubMarkdown(release.body?.replace(Regex("metrolist", RegexOption.IGNORE_CASE), "TG VOX")?.ifBlank { null } ?: "Performance improvements, refreshed visuals, and playback stability updates.")
                 }
             }
         }

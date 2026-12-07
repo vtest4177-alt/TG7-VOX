@@ -361,7 +361,7 @@ fun SettingsScreen(
             }
             add(SettingsPageId.ABOUT)
             add(SettingsPageId.SUPPORTED_LINKS)
-            if (SharedPreferences.shared.devtoolsUnlocked) {
+            if (false && SharedPreferences.shared.devtoolsUnlocked) {
                 add(SettingsPageId.DEVTOOLS)
                 add(SettingsPageId.PLAYBACK_BENCHMARK)
             }

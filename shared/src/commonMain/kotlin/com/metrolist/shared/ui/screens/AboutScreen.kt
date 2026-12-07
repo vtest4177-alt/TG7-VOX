@@ -148,16 +148,9 @@ fun AboutScreen(
             }
         }
 
-    fun handleLogoClick() {
-        if (devtoolsUnlocked) {
-            coroutineScope.launch { snackbarHostState.showSnackbar(devmodeAlreadyActiveMessage) }
-        } else if (++logoClickCount >= 3) {
-            logoClickCount = 0
-            devtoolsUnlocked = true
-            Settings.shared.devtoolsUnlocked = true
-            onDevtoolsUnlocked()
-            coroutineScope.launch { snackbarHostState.showSnackbar(devtoolsEnabledMessage) }
-        }
+    fun handleLogoClick() { // TGVOX_NO_DEVTOOLS_UNLOCK
+        devtoolsUnlocked = false
+        Settings.shared.devtoolsUnlocked = false
     }
 
     Scaffold(

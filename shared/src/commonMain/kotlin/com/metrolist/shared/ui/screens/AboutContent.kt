@@ -143,12 +143,9 @@ object AboutContributors {
             avatarShape = AboutAvatarShape.COOKIE_9_SIDED,
         )
 
-
     val leads: List<AboutContributor> = emptyList()
 
-
     val collaborators: List<AboutContributor> = emptyList()
-
 
     val all: List<AboutContributor> = listOf(lead) + leads + collaborators
 }
@@ -170,10 +167,8 @@ val aboutCommunityLinks: List<AboutCommunityLink> =
         AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/vtest4177-alt/TG7-VOX"),
     )
 
-
 val aboutLicenseLink: AboutCommunityLink =
     AboutCommunityLink(AboutCommunityLinkKind.LICENSE, "https://github.com/vtest4177-alt/TG7-VOX/blob/main/LICENSE")
-
 
 data class AboutScreenText(
     val title: String,

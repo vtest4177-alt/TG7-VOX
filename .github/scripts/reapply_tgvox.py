@@ -155,12 +155,12 @@ def patch_about(cfg: dict) -> None:
             '            avatarShape = AboutAvatarShape.COOKIE_9_SIDED,\n'
             '        )\n'
         )
-        text = re.sub(r'val lead:\s*AboutContributor\s*=[\s\S]*?(?=\n\s*val leads:)', new_lead, text)
+        text = re.sub(r'val lead:\s*AboutContributor\s*=[\s\S]*?(?=\n[ \t]*val leads:)', new_lead, text)
         if solo:
-            text = re.sub(r'val leads:\s*List<AboutContributor>\s*=[\s\S]*?(?=\n\s*val collaborators:)', 'val leads: List<AboutContributor> = emptyList()\n', text)
-            text = re.sub(r'val collaborators:\s*List<AboutContributor>\s*=[\s\S]*?(?=\n\s*val all:)', 'val collaborators: List<AboutContributor> = emptyList()\n', text)
+            text = re.sub(r'val leads:\s*List<AboutContributor>\s*=[\s\S]*?(?=\n[ \t]*val collaborators:)', 'val leads: List<AboutContributor> = emptyList()\n', text)
+            text = re.sub(r'val collaborators:\s*List<AboutContributor>\s*=[\s\S]*?(?=\n[ \t]*val all:)', 'val collaborators: List<AboutContributor> = emptyList()\n', text)
             text = re.sub(
-                r'val aboutCommunityLinks:\s*List<AboutCommunityLink>\s*=[\s\S]*?(?=\n\s*val aboutLicenseLink:)',
+                r'val aboutCommunityLinks:\s*List<AboutCommunityLink>\s*=[\s\S]*?(?=\n[ \t]*val aboutLicenseLink:)',
                 f'val aboutCommunityLinks: List<AboutCommunityLink> =\n    listOf(\n        AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/{repo}"),\n    )\n',
                 text,
             )
@@ -395,6 +395,13 @@ private fun TgVoxAboutMetric(
                     lambda m: f"{m.group(1)}if (AboutContributors.collaborators.isNotEmpty()) {{\n" + "\n".join(("    " + ln if ln else ln) for ln in m.group(0).split("\n")) + f"\n{m.group(1)}}}",
                     text,
                 )
+        if "// TGVOX_NO_DEVTOOLS_UNLOCK" not in text:
+            text = re.sub(
+                r'(^[ \t]*)fun handleLogoClick\(\)\s*\{[\s\S]*?\n\1\}',
+                lambda m: f"{m.group(1)}fun handleLogoClick() {{ // TGVOX_NO_DEVTOOLS_UNLOCK\n{m.group(1)}    devtoolsUnlocked = false\n{m.group(1)}    Settings.shared.devtoolsUnlocked = false\n{m.group(1)}}}",
+                text,
+                flags=re.MULTILINE,
+            )
         if "private fun AppHeaderCard(" in text and "private fun Modifier.logoStripes(" in text and "// TGVOX_ABOUT_DECOR_V1" not in text:
             missing_imp = [imp for imp in about_imports if imp not in text]
             if missing_imp:
@@ -613,9 +620,40 @@ def patch_updater(cfg: dict) -> None:
     for p in ROOT.rglob("UpdatesScreen.kt"):
         text = p.read_text(encoding="utf-8")
         next_text = text.replace('"metrolist-"', f'"{safe_lower}-"')
+        if "GitHubMarkdown(release.body.orEmpty())" in next_text:
+            safe_app_kt = escape_kt(cfg.get("appName") or "TG VOX")
+            next_text = next_text.replace(
+                "GitHubMarkdown(release.body.orEmpty())",
+                f'GitHubMarkdown(release.body?.replace(Regex("metrolist", RegexOption.IGNORE_CASE), "{safe_app_kt}")?.ifBlank {{ null }} ?: "Performance improvements, refreshed visuals, and playback stability updates.")',
+            )
         if next_text != text:
             p.write_text(next_text, encoding="utf-8")
             print(f"Patched {p.relative_to(ROOT)}")
+
+
+def patch_devtools() -> None:
+    for fname in ("SettingsScreen.kt", "MetrolistApp.kt", "MobileApp.kt"):
+        for p in ROOT.rglob(fname):
+            text = p.read_text(encoding="utf-8")
+            orig = text
+            if "if (SharedPreferences.shared.devtoolsUnlocked)" in text and "if (false && SharedPreferences.shared.devtoolsUnlocked)" not in text:
+                text = text.replace(
+                    "if (SharedPreferences.shared.devtoolsUnlocked)",
+                    "if (false && SharedPreferences.shared.devtoolsUnlocked)",
+                )
+            if "if (Settings.shared.devtoolsUnlocked)" in text and "if (false && Settings.shared.devtoolsUnlocked)" not in text:
+                text = text.replace(
+                    "if (Settings.shared.devtoolsUnlocked)",
+                    "if (false && Settings.shared.devtoolsUnlocked)",
+                )
+            text = re.sub(
+                r'Settings\.shared\.devtoolsUnlocked\s*=\s*true',
+                'Settings.shared.devtoolsUnlocked = false',
+                text,
+            )
+            if text != orig:
+                p.write_text(text, encoding="utf-8")
+                print(f"Patched {p.relative_to(ROOT)}")
 
 
 def patch_ios(cfg: dict) -> None:
@@ -1001,6 +1039,7 @@ def main() -> None:
         patch_splash(cfg)
     patch_strings(cfg)
     patch_about(cfg)
+    patch_devtools()
     patch_updater(cfg)
     if target_mode != "android-only":
         patch_ios(cfg)
