@@ -8,6 +8,14 @@
 package com.metrolist.shared.ui.screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -225,23 +233,27 @@ fun AboutScreen(
                 onContributorLongClick = onContributorLongClick,
             )
 
-            CollaboratorsList(
-                contributors = AboutContributors.leads,
-                text = text,
-                title = text.leadsSection,
-                avatarSize = 64.dp,
-                colorScheme = colorScheme,
-                onContributorClick = { selectedContributor = it },
-                onContributorLongClick = onContributorLongClick,
-            )
+            if (AboutContributors.leads.isNotEmpty()) {
+                CollaboratorsList(
+                    contributors = AboutContributors.leads,
+                    text = text,
+                    title = text.leadsSection,
+                    avatarSize = 64.dp,
+                    colorScheme = colorScheme,
+                    onContributorClick = { selectedContributor = it },
+                    onContributorLongClick = onContributorLongClick,
+                )
+            }
 
-            CollaboratorsList(
-                contributors = AboutContributors.collaborators,
-                text = text,
-                colorScheme = colorScheme,
-                onContributorClick = { selectedContributor = it },
-                onContributorLongClick = onContributorLongClick,
-            )
+            if (AboutContributors.collaborators.isNotEmpty()) {
+                CollaboratorsList(
+                    contributors = AboutContributors.collaborators,
+                    text = text,
+                    colorScheme = colorScheme,
+                    onContributorClick = { selectedContributor = it },
+                    onContributorLongClick = onContributorLongClick,
+                )
+            }
 
             Text(
                 text = text.licenseDescription,
@@ -289,6 +301,7 @@ internal fun contributorShape(contributor: AboutContributor): Shape =
         AboutAvatarShape.GEM -> MaterialShapes.Cookie12Sided.toPolygonShape()
     }
 
+// TGVOX_ABOUT_DECOR_V1
 @Composable
 private fun AppHeaderCard(
     logo: Painter,
@@ -301,6 +314,7 @@ private fun AppHeaderCard(
 ) {
     Card(
         shape = RoundedCornerShape(28.dp),
+        border = BorderStroke(1.dp, colorScheme.primary.copy(alpha = 0.28f)),
         colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -309,24 +323,68 @@ private fun AppHeaderCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .logoStripes(logo, colorScheme.primary.copy(alpha = 0.08f))
-                    .padding(horizontal = 24.dp, vertical = 28.dp),
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                colorScheme.primary.copy(alpha = 0.14f),
+                                Color.Transparent,
+                            ),
+                        ),
+                    ).logoStripes(logo, colorScheme.primary.copy(alpha = 0.08f))
+                    .padding(horizontal = 24.dp, vertical = 26.dp),
         ) {
             Surface(
-                onClick = onLogoClick,
-                shape = RoundedCornerShape(28.dp),
-                color = colorScheme.primaryContainer,
-                modifier = Modifier.size(112.dp),
+                shape = CircleShape,
+                color = colorScheme.primary.copy(alpha = 0.14f),
+                border = BorderStroke(1.dp, colorScheme.primary.copy(alpha = 0.35f)),
             ) {
-                Image(
-                    painter = logo,
-                    contentDescription = stringResource(Res.string.app_name),
-                    colorFilter = ColorFilter.tint(colorScheme.onPrimaryContainer, BlendMode.SrcIn),
-                    modifier = Modifier.padding(12.dp),
+                Text(
+                    text = "SIGNATURE EDITION",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 1.4.sp,
+                    color = colorScheme.primary,
+                    maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
                 )
             }
 
             Spacer(Modifier.height(16.dp))
+
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier =
+                    Modifier
+                        .size(124.dp)
+                        .background(
+                            Brush.radialGradient(
+                                listOf(
+                                    colorScheme.primary.copy(alpha = 0.28f),
+                                    Color.Transparent,
+                                ),
+                            ),
+                            shape = CircleShape,
+                        ),
+            ) {
+                Surface(
+                    onClick = onLogoClick,
+                    shape = CircleShape,
+                    color = colorScheme.primaryContainer,
+                    border = BorderStroke(1.5.dp, colorScheme.primary.copy(alpha = 0.45f)),
+                    tonalElevation = 6.dp,
+                    shadowElevation = 8.dp,
+                    modifier = Modifier.size(104.dp),
+                ) {
+                    Image(
+                        painter = logo,
+                        contentDescription = stringResource(Res.string.app_name),
+                        colorFilter = ColorFilter.tint(colorScheme.onPrimaryContainer, BlendMode.SrcIn),
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
 
             Text(
                 text = appName.ifBlank { stringResource(Res.string.app_name) },
@@ -340,8 +398,8 @@ private fun AppHeaderCard(
 
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 InfoBadge(
                     version,
@@ -355,9 +413,90 @@ private fun AppHeaderCard(
                     colorScheme.onSecondaryContainer,
                 )
             }
+
+            Spacer(Modifier.height(18.dp))
+
+            HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.45f))
+
+            Spacer(Modifier.height(14.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                TgVoxAboutMetric(
+                    label = "INTRO",
+                    value = "OLED 120Hz",
+                    colorScheme = colorScheme,
+                    modifier = Modifier.weight(1f),
+                )
+                TgVoxAboutMetric(
+                    label = "ENGINE",
+                    value = "KMP Audio",
+                    colorScheme = colorScheme,
+                    modifier = Modifier.weight(1f),
+                )
+                TgVoxAboutMetric(
+                    label = "UPDATES",
+                    value = "OTA Ready",
+                    colorScheme = colorScheme,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }
+
+@Composable
+private fun TgVoxAboutMetric(
+    label: String,
+    value: String,
+    colorScheme: ColorScheme,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        color = colorScheme.surfaceContainerLow.copy(alpha = 0.85f),
+        border = BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.35f)),
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .size(5.dp)
+                            .background(colorScheme.primary, CircleShape),
+                )
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.9.sp,
+                    color = colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Text(
+                text = value,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                color = colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
 
 private fun Modifier.logoStripes(
     logo: Painter,
