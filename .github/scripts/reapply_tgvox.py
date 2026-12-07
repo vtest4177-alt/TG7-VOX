@@ -143,9 +143,16 @@ def patch_about(cfg: dict) -> None:
     repo = escape_kt(cfg["forkRepo"])
     branch = escape_kt(cfg.get("forkBranch") or "main")
     solo = bool(cfg.get("soloDeveloperMode", True))
+    avatar_rev = re.sub(r"[^a-zA-Z0-9_-]", "", str(cfg.get("avatarRevision") or ""))
     for p in ROOT.rglob("AboutContent.kt"):
         text = p.read_text(encoding="utf-8")
         orig = text
+        if avatar_rev:
+            text = re.sub(
+                r'githubHandle\?\.let\s*\{\s*"https://github\.com/\$it\.png(?:\?v=[^"]*)?"\s*\}',
+                f'githubHandle?.let {{ "https://github.com/$it.png?v={avatar_rev}" }}',
+                text,
+            )
         new_lead = (
             'val lead: AboutContributor =\n'
             '        AboutContributor(\n'
