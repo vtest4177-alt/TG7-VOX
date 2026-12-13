@@ -39,6 +39,7 @@ import com.metrolist.shared.deviceconnect.DcPlaybackAction
 import com.metrolist.shared.deviceconnect.DcPlaybackCommand
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isLive
+import com.metrolist.shared.model.playlistOccurrenceIdentity
 import com.metrolist.shared.playback.MusicQueueEntry
 import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.PlaybackSeekSource
@@ -429,7 +430,16 @@ class MediaSessionPlayer(
                 newPosition: Player.PositionInfo,
                 reason: Int,
             ) {
-                if (reason != Player.DISCONTINUITY_REASON_SEEK && reason != Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT) return
+                val isRepeatLoop =
+                    reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION &&
+                        oldPosition.mediaItemIndex == newPosition.mediaItemIndex &&
+                        oldPosition.positionMs > newPosition.positionMs
+                if (reason != Player.DISCONTINUITY_REASON_SEEK &&
+                    reason != Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT &&
+                    !isRepeatLoop
+                ) {
+                    return
+                }
                 val old = sessionPositionInfo(oldPosition.positionMs)
                 val new = sessionPositionInfo(newPosition.positionMs)
                 listeners.forEach { it.onPositionDiscontinuity(old, new, reason) }
@@ -485,11 +495,24 @@ class MediaSessionPlayer(
                 .collect { publishPlaybackState() }
         }
         scope.launch {
-            musicPlayer.currentSong.collectLatest {
+            var previousSong: SongItem? = null
+            musicPlayer.currentSong.collectLatest { song ->
+                val isSameQueueEntry =
+                    song != null &&
+                        previousSong != null &&
+                        (song.originalQueueItemId ?: song.id) == (previousSong?.originalQueueItemId ?: previousSong?.id) &&
+                        song.playlistOccurrenceIdentity() == previousSong?.playlistOccurrenceIdentity()
+                val transitionReason =
+                    if (isSameQueueEntry) {
+                        Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED
+                    } else {
+                        Player.MEDIA_ITEM_TRANSITION_REASON_AUTO
+                    }
+                previousSong = song
                 // Media3 may repost a stale notification if it sees cleared metadata before the stop's idle state.
                 publishPlaybackState()
                 listeners.forEach {
-                    it.onMediaItemTransition(getCurrentMediaItem(), Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)
+                    it.onMediaItemTransition(getCurrentMediaItem(), transitionReason)
                     it.onMediaMetadataChanged(getMediaMetadata())
                     it.onAvailableCommandsChanged(getAvailableCommands())
                 }
@@ -624,16 +647,17 @@ class MediaSessionPlayer(
     override fun seekTo(
         mediaItemIndex: Int,
         positionMs: Long,
-    ) = seekTo(mediaItemIndex, positionMs, PlaybackSeekSource("media_session", mapOf("command" to "seek_to")))
+    ) = seekTo(mediaItemIndex, positionMs, cancelPendingSelections = true)
 
     private fun seekTo(
         mediaItemIndex: Int,
         positionMs: Long,
-        source: PlaybackSeekSource,
+        source: PlaybackSeekSource = PlaybackSeekSource("media_session", mapOf("command" to "seek_to")),
+        cancelPendingSelections: Boolean = true,
     ) {
         if (isPlaybackLockedProvider()) return
         if (mediaItemIndex !in 0 until mediaItemCount) return
-        automotivePlaybackRequestGate?.cancelPendingRequests()
+        if (cancelPendingSelections) automotivePlaybackRequestGate?.cancelPendingRequests()
         val position = positionMs.coerceAtLeast(0L)
         val action = if (mediaItemIndex == getCurrentMediaItemIndex()) DcPlaybackAction.SEEK else DcPlaybackAction.SELECT
         if (interceptDeviceConnect(
@@ -681,6 +705,12 @@ class MediaSessionPlayer(
 
             musicPlayer.playbackState == Player.STATE_IDLE && musicPlayer.playbackTransitionPending.value -> {
                 if (musicPlayer.wantsPlayback) Player.STATE_BUFFERING else Player.STATE_READY
+            }
+
+            // A stuck stream completed at EOF idles the player until the next track starts. IDLE would make Media3 drop
+            // the foreground service at once, and Android 17 mutes the next track when it starts in the background.
+            musicPlayer.playbackState == Player.STATE_IDLE && musicPlayer.playbackCompletedAtEof -> {
+                Player.STATE_ENDED
             }
 
             else -> {
@@ -1115,7 +1145,8 @@ class MediaSessionPlayer(
         val queueState = musicPlayer.queueState.value
         val selectedIndex = automotiveQueueIndex(mediaId, queueState.entries) ?: return false
         if (selectForAutomotivePlayback || selectedIndex != queueState.currentIndex) {
-            seekTo(selectedIndex, positionMs)
+            // Applying an accepted selection must leave later requests free to resolve.
+            seekTo(selectedIndex, positionMs, cancelPendingSelections = !selectForAutomotivePlayback)
             return true
         }
         if (musicPlayer.currentPosition.value != positionMs) seekTo(positionMs)
@@ -1171,7 +1202,9 @@ class MediaSessionPlayer(
             if (musicPlayer.currentMediaItemIndex.value != appliedStartIndex) {
                 musicPlayer.skipToQueueItem(appliedStartIndex, startPositionMs)
             } else {
-                if (musicPlayer.currentPosition.value != startPositionMs) seekTo(startPositionMs)
+                if (musicPlayer.currentPosition.value != startPositionMs) {
+                    seekTo(getCurrentMediaItemIndex(), startPositionMs, cancelPendingSelections = automotiveSelection == null)
+                }
                 musicPlayer.resume()
             }
             return

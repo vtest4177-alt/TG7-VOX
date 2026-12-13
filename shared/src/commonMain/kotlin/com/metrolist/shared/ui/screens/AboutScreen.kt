@@ -132,7 +132,7 @@ fun AboutScreen(
     var selectedContributor by remember { mutableStateOf<AboutContributor?>(null) }
     val openCommunityLink =
         onOpenCommunityLink ?: { link: AboutCommunityLink ->
-            runCatching { uriHandler.openUri(link.url) }
+            val _ = runCatching { uriHandler.openUri(link.url) }
             Unit
         }
 
@@ -276,7 +276,7 @@ fun AboutScreen(
             contributor = contributor,
             colorScheme = colorScheme,
             onDismiss = { selectedContributor = null },
-            onOpenUrl = { url -> runCatching { uriHandler.openUri(url) } },
+            onOpenUrl = { url -> val _ = runCatching { uriHandler.openUri(url) } },
         )
     }
 }

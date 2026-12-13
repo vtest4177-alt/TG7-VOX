@@ -60,8 +60,7 @@ enum class SettingsPageId {
     PLAYBACK_BENCHMARK,
     SUPPORTED_LINKS,
     DISCORD,
-    LAST_FM,
-    LISTEN_BRAINZ,
+    SCROBBLING,
     DEVICE_CONNECT,
     LISTEN_TOGETHER,
     EQUALIZER,
@@ -182,6 +181,7 @@ data class SettingsItemRegistration(
     val sliderPreview: (@Composable (Float) -> Unit)? = null,
     val textValue: String? = null,
     val textPlaceholder: String? = null,
+    val textError: ((String) -> String?)? = null,
     val secret: Boolean = false,
     val multiline: Boolean = false,
     val confirmationMessage: String? = null,
@@ -385,6 +385,7 @@ class SettingsGroupRegistryBuilder internal constructor(
         enabled: Boolean = true,
         secret: Boolean = false,
         multiline: Boolean = false,
+        textError: ((String) -> String?)? = null,
         onValueChange: (String) -> Unit,
     ) {
         items +=
@@ -396,6 +397,7 @@ class SettingsGroupRegistryBuilder internal constructor(
                 enabled = enabled,
                 textValue = value,
                 textPlaceholder = placeholder,
+                textError = textError,
                 secret = secret,
                 multiline = multiline,
                 onTextChanged = onValueChange,

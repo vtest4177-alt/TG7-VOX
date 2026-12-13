@@ -84,7 +84,7 @@
     <string name="bitrate">Tasa de bits</string>
     <string name="sample_rate">Frecuencia de muestreo</string>
     <string name="loudness">Sonoridad</string>
-    <string name="loudness_value">%1$s dB</string>
+    <string name="loudness_value">%1$s dB</string>
     <string name="volume">Volumen</string>
     <string name="file_size">Tamaño del archivo</string>
     <string name="unknown">Desconocido</string>
@@ -248,7 +248,7 @@
     <string name="about">Acerca de</string>
     <string name="credits_android_lead">Desarrollador principal de Android</string>
     <string name="credits_desktop_lead">Desarrollador principal de escritorio</string>
-    <string name="credits_creator">Creador de Metrolist</string>
+    <string name="credits_creator">Creador de TG VOX</string>
     <string name="credits_android_developer">Desarrollador de Android</string>
     <string name="credits_desktop_developer">Desarrollador de escritorio</string>
     <string name="credits_macos_developer">Desarrollador de macOS</string>
@@ -260,20 +260,20 @@
     <string name="open_github_profile">Abrir perfil de GitHub</string>
     <string name="sponsor_developer">Patrocinar al desarrollador</string>
     <string name="credits_license_name">Licencia</string>
-    <string name="credits_license_desc">Metrolist se distribuye bajo la licencia GPL-3.0</string>
+    <string name="credits_license_desc">TG VOX se distribuye bajo la licencia GPL-3.0</string>
     <string name="devmode_already_active" translatable="true">Modo desarrollador ya activo</string>
     <string name="discord_enable_rich_presence">Discord Rich Presence</string>
-    <string name="discord_listen_to_metrolist">Escuchar en Metrolist</string>
+    <string name="discord_listen_to_metrolist">Escuchar en TG VOX</string>
     <string name="discord_login_description">Conecta tu cuenta de Discord</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_state">Estado</string>
     <string name="discord_button1_text_default">Escucha en YouTube Music</string>
-    <string name="discord_button2_text_default">Visita Metrolist</string>
+    <string name="discord_button2_text_default">Visita TG VOX</string>
     <string name="discord_status_authorizing">Autorizando…</string>
     <string name="discord_status_not_initialized">No inicializado</string>
     <string name="discord_status_authorized">Autorizado</string>
     <string name="discord_error_denied">Autorización denegada por Discord.</string>
-    <string name="discord_error_connection_failed">No se ha podido conectar con Discord. Metrolist lo reintentará automáticamente.</string>
+    <string name="discord_error_connection_failed">No se ha podido conectar con Discord. TG VOX lo reintentará automáticamente.</string>
     <string name="discord_error_no_browser">No hay ninguna aplicación disponible para abrir la autorización de Discord.</string>
     <string name="discord_error_token_exchange_failed">El cambio de token falló. Inténtalo de nuevo.</string>
     <string name="discord_error_token_refresh_failed">Error al renovar el token. Vuelve a iniciar sesión.</string>
@@ -303,8 +303,8 @@
     <string name="settings_application_about">Aplicación e información</string>
     <string name="settings_open_supported_links_title">Abrir enlaces compatibles</string>
     <string name="settings_updates_title">Actualizaciones</string>
-    <string name="settings_updates_available_description">Hay una nueva actualización de Metrolist disponible</string>
-    <string name="settings_about_title">Sobre Metrolist</string>
+    <string name="settings_updates_available_description">Hay una nueva actualización de TG VOX disponible</string>
+    <string name="settings_about_title">Sobre TG VOX</string>
     <string name="settings_search_placeholder">Buscar ajustes</string>
     <string name="settings_search_no_results">No se han encontrado configuraciones</string>
     <string name="settings_search_no_results_desc">No hay resultados para: %1$s</string>
@@ -329,17 +329,17 @@
     <string name="app_icon_original">Original</string>
     <string name="app_icon_static">Estático</string>
     <string name="app_font_choose">Elegir archivo de fuente</string>
-    <string name="app_font_picker_desc">Selecciona un archivo TTF u OTF. Metrolist lo copia en el almacenamiento privado de la aplicación.</string>
+    <string name="app_font_picker_desc">Selecciona un archivo TTF u OTF. TG VOX lo copia en el almacenamiento privado de la aplicación.</string>
     <string name="app_font_system">Predeterminado del sistema</string>
     <string name="app_font_applied">Usando %1$s</string>
-    <string name="app_font_invalid">No se pudo usar esa fuente. Elige un archivo TTF o OTF válido que pese menos de 20 MB.</string>
+    <string name="app_font_invalid">No se pudo usar esa fuente. Elige un archivo TTF o OTF válido que pese menos de 20 MB.</string>
     <string name="app_font_downloads">Descarga rápida de fuentes</string>
     <string name="app_font_checking">Comprobando fuentes instaladas…</string>
     <string name="app_font_reset">Restablecer fuente</string>
     <string name="app_font_reset_description">Utiliza la fuente del sistema y elimina la fuente importada</string>
     <string name="app_font_downloading">Descargando %1$s…</string>
     <string name="app_font_active">Activo</string>
-    <string name="app_font_installed">Instalado · Toca para usar</string>
+    <string name="app_font_installed">Instalado · Toca para usar</string>
     <string name="app_font_download_and_use">Toca para descargar y usar</string>
     <string name="app_font_download_error">No se ha podido descargar %1$s. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="app_font_import_custom">Importar un archivo TTF u OTF</string>
@@ -447,7 +447,7 @@
     <string name="backup_restore_title">Copia de seguridad e importación</string>
     <string name="spotify_sign_in">Iniciar sesión en Spotify</string>
     <string name="spotify_sign_in_again">Iniciar sesión de nuevo</string>
-    <string name="spotify_choose_playlists_supporting">Selecciona las listas de reproducción que quieres importar a Metrolist.</string>
+    <string name="spotify_choose_playlists_supporting">Selecciona las listas de reproducción que quieres importar a TG VOX.</string>
     <plurals name="spotify_selected_playlist_count">
         <item quantity="one">%1$d lista seleccionada</item>
         <item quantity="many">%1$d listas seleccionadas</item>
@@ -478,11 +478,11 @@
         <item quantity="other">Se importaron %1$d canciones</item>
     </plurals>
     <string name="backup_restore_export_desc">Exporta los ajustes, la base de datos de la biblioteca, las listas de reproducción, los me gusta y el historial a un archivo zip</string>
-    <string name="backup_restore_import_desc">Restaurar una copia de seguridad de Metrolist. La aplicación se reiniciará después de una restauración exitosa.</string>
+    <string name="backup_restore_import_desc">Restaurar una copia de seguridad de TG VOX. La aplicación se reiniciará después de una restauración exitosa.</string>
     <string name="backup_restore_busy">Trabajando…</string>
     <string name="backup_sensitive_title">Copia de seguridad confidencial</string>
     <string name="backup_sensitive_message">Las copias de seguridad contienen tus claves de API, credenciales de cuenta, cookies de autenticación, tokens de sesión y otros datos sensibles. Cualquier persona con este archivo puede acceder a tus cuentas. Guárdalo en un lugar seguro. No lo compartas nunca.</string>
-    <string name="restore_in_progress">Restaurando tu copia de seguridad…\nMetrolist se reiniciará automáticamente.</string>
+    <string name="restore_in_progress">Restaurando tu copia de seguridad…\nTG VOX se reiniciará automáticamente.</string>
     <string name="scrobble_tap_to_disconnect">Toca para desconectar</string>
     <string name="scrobble_enable">Registro de reproducciones (scrobbling)</string>
     <string name="scrobble_now_playing">Actualizaciones de reproducción actual</string>
@@ -503,7 +503,7 @@
     <string name="listenbrainz_now_playing_description">Mostrar la canción en reproducción en ListenBrainz</string>
     <string name="listenbrainz_connect_title">Conectar ListenBrainz</string>
     <string name="listenbrainz_user_token">Token de usuario</string>
-    <string name="restore_database_incompatible">Esta copia de seguridad usa la versión %1$d de la base de datos, pero esta aplicación admite hasta la versión %2$d. Actualiza Metrolist e inténtalo de nuevo.</string>
+    <string name="restore_database_incompatible">Esta copia de seguridad usa la versión %1$d de la base de datos, pero esta aplicación admite hasta la versión %2$d. Actualiza TG VOX e inténtalo de nuevo.</string>
     <string name="restore_failed_detail">No se pudo restaurar la copia de seguridad durante %1$s.\n\nMotivo: %2$s</string>
     <string name="restore_error_unknown">No hay detalles adicionales disponibles.</string>
     <string name="restore_stage_reading_backup">Leyendo el archivo de la copia de seguridad</string>
@@ -527,7 +527,7 @@
     <string name="hide_short_songs">Ocultar canciones cortas</string>
     <string name="hide_short_songs_desc">Oculta vistas previas, audio de Shorts y otras canciones más cortas que la duración definida</string>
     <string name="minimum_song_duration">Duración mínima de la canción</string>
-    <string name="minimum_song_duration_desc">Ocultar canciones más cortas que %1$d segundos</string>
+    <string name="minimum_song_duration_desc">Ocultar canciones más cortas que %1$d segundos</string>
     <string name="block_ai_slop_artists">Bloquear artistas identificados como generados por IA</string>
     <string name="block_ai_slop_artists_desc">Ocultar canales en Override92/AiSList. La lista CC BY-NC 4.0 se actualiza diariamente y permanece disponible sin conexión.</string>
     <string name="listen_together_entry_subtitle">Escucha música con amigos en tiempo real.</string>
@@ -572,35 +572,35 @@
     <string name="updates_title">Actualización de la aplicación</string>
     <string name="updates_check">Buscar actualizaciones</string>
     <string name="updates_checking">Buscando actualizaciones…</string>
-    <string name="updates_no_updates">Metrolist está actualizado</string>
+    <string name="updates_no_updates">TG VOX está actualizado</string>
     <string name="updates_error">No se pudieron buscar actualizaciones</string>
-    <string name="updates_status_current">Actualizado a Metrolist %1$s</string>
+    <string name="updates_status_current">Actualizado a TG VOX %1$s</string>
     <string name="updates_auto_check">Comprobar automáticamente si hay actualizaciones</string>
     <string name="updates_notifications">Notificaciones de actualización</string>
     <string name="updates_changelogs">Registros de cambios</string>
     <string name="updates_last_check">Última búsqueda de actualizaciones completada</string>
     <string name="updates_pending_title">Actualización pendiente</string>
-    <string name="updates_version">Versión de Metrolist</string>
+    <string name="updates_version">Versión de TG VOX</string>
     <string name="updates_size">Tamaño de la actualización</string>
     <string name="updates_date">Fecha</string>
     <string name="updates_changelog">Registro de cambios</string>
     <string name="updates_install">Instalar</string>
     <string name="updates_retry">Inténtalo de nuevo</string>
-    <string name="updates_available_title">Metrolist %1$s está disponible</string>
+    <string name="updates_available_title">TG VOX %1$s está disponible</string>
     <string name="updates_available_message">Pulsa «Actualizar» para descargar la actualización y continuar con el instalador de Android.</string>
     <string name="updates_changelog_preview">Novedades</string>
     <string name="updates_pending_parenthetical">(actualización pendiente)</string>
     <string name="update_pending">Actualización pendiente</string>
     <string name="updates_action">Actualizar</string>
-    <string name="updates_notification_title">Metrolist %1$s está listo</string>
+    <string name="updates_notification_title">TG VOX %1$s está listo</string>
     <string name="updates_notification_text">Pulsa para descargar e instalar la actualización</string>
     <string name="updates_channel_name">Actualizaciones de la aplicación</string>
-    <string name="updates_channel_description">Notificaciones sobre nuevas versiones de Metrolist</string>
+    <string name="updates_channel_description">Notificaciones sobre nuevas versiones de TG VOX</string>
     <string name="updates_download_failed">No se pudo descargar la actualización.</string>
     <string name="updates_digest_failed">La actualización descargada no coincide con la suma de verificación de GitHub.</string>
     <string name="updates_installer_failed">El instalador de paquetes de Android no está disponible o la instalación de aplicaciones está restringida en este dispositivo.</string>
     <string name="updates_release_unavailable">Esta versión no incluye un APK compatible.</string>
-    <string name="updates_release_notes_title">Novedades de Metrolist %1$s</string>
+    <string name="updates_release_notes_title">Novedades de TG VOX %1$s</string>
     <string name="device_connect_title">Conexión de dispositivos</string>
     <string name="device_connect_summary">Empareja dispositivos de confianza en tu red local. Las conexiones están cifradas.</string>
     <string name="device_connect_beta">Beta</string>
@@ -613,7 +613,7 @@
     <string name="device_connect_account_mismatch">Cuenta diferente</string>
     <string name="device_connect_permission_needed">Se requiere permiso de red local para encontrar y conectar dispositivos.</string>
     <string name="device_connect_grant_permission">Conceder permiso</string>
-    <string name="side_menu_welcome">Bienvenido a Metrolist</string>
+    <string name="side_menu_welcome">Bienvenido a TG VOX</string>
     <string name="action_cannot_be_undone">Esta acción no se puede deshacer.</string>
     <string name="add">Añadir</string>
     <string name="add_a_song">Añadir una canción</string>
@@ -890,7 +890,7 @@
     <string name="statistics_listening_habits">Hábitos de escucha</string>
     <string name="statistics_overview">Resumen</string>
     <string name="statistics_period_summary">%1$s: %2$s, %3$s de escucha.</string>
-    <string name="statistics_play_count_duration">%1$s · %2$s</string>
+    <string name="statistics_play_count_duration">%1$s · %2$s</string>
     <string name="statistics_time">Tiempo</string>
     <string name="statistics_top_albums">Álbumes más escuchados</string>
     <string name="statistics_top_artists">Artistas más escuchados</string>
@@ -967,9 +967,9 @@
         <item quantity="other">Hace %1$d min</item>
     </plurals>
     <plurals name="hours">
-        <item quantity="one">%1$d hora</item>
-        <item quantity="many">%1$d horas</item>
-        <item quantity="other">%1$d horas</item>
+        <item quantity="one">%1$d hora</item>
+        <item quantity="many">%1$d horas</item>
+        <item quantity="other">%1$d horas</item>
     </plurals>
     <plurals name="listening_times">
         <item quantity="one">%1$s vez</item>
@@ -987,9 +987,9 @@
         <item quantity="other">Sugerir %1$d canciones al anfitrión. Solo el anfitrión puede reemplazar la cola de la sala.</item>
     </plurals>
     <plurals name="minutes">
-        <item quantity="one">%1$d minuto</item>
-        <item quantity="many">%1$d minutos</item>
-        <item quantity="other">%1$d minutos</item>
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
     </plurals>
     <plurals name="n_track">
         <item quantity="one">%1$d canción</item>
@@ -1084,9 +1084,9 @@
     <string name="subscribe">Suscribirse</string>
     <string name="subscribed">Suscrito</string>
     <plurals name="seconds">
-        <item quantity="one">%1$d segundo</item>
-        <item quantity="many">%1$d segundos</item>
-        <item quantity="other">%1$d segundos</item>
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="many">%1$d segundos</item>
+        <item quantity="other">%1$d segundos</item>
     </plurals>
     <string name="beta_tag">[BETA]</string>
     <string name="crossfade">Fundido cruzado</string>
@@ -1128,7 +1128,7 @@
     <string name="play_pause">Reproducir/Pausar</string>
     <string name="next">Siguiente</string>
     <string name="not_playing">No hay canción reproduciéndose</string>
-    <string name="tap_to_play">Toca para abrir Metrolist</string>
+    <string name="tap_to_play">Toca para abrir TG VOX</string>
     <string name="widget_description">Widget del reproductor de música con controles de reproducción</string>
     <string name="turntable_widget_description">Widget de arte circular con controles de reproducción</string>
     <string name="widget_music_player">Reproductor de música</string>
@@ -1201,10 +1201,10 @@
     <string name="upload_failed">La carga falló</string>
     <string name="onboarding_welcome_description">Configure la privacidad y los permisos del sistema antes de escuchar por primera vez.</string>
     <string name="onboarding_migration_title">Tu biblioteca v13 está aquí</string>
-    <string name="onboarding_migration_description">Encontramos una base de datos independiente de Metrolist. Migre las listas de reproducción, el historial, los "me gusta" y los datos de la biblioteca en su lugar. Puede recuperar la base de datos original si la migración falla.</string>
+    <string name="onboarding_migration_description">Encontramos una base de datos independiente de TG VOX. Migre las listas de reproducción, el historial, los me gusta y los datos de la biblioteca en su lugar. Puede recuperar la base de datos original si la migración falla.</string>
     <string name="onboarding_migration_complete_title">Tu cuenta fue migrada</string>
-    <string name="onboarding_migration_complete_description">Tu cuenta, listas de reproducción, historial, me gusta y datos de la biblioteca están listos en esta versión de Metrolist.</string>
-    <string name="onboarding_crash_reports_title">Ayuda a mejorar Metrolist</string>
+    <string name="onboarding_migration_complete_description">Tu cuenta, listas de reproducción, historial, me gusta y datos de la biblioteca están listos en esta versión de TG VOX.</string>
+    <string name="onboarding_crash_reports_title">Ayuda a mejorar TG VOX</string>
     <string name="onboarding_crash_reports_description">Comparta diagnósticos opcionales a través de Sentry para ayudarnos a encontrar y solucionar problemas. Puedes cambiar esto en cualquier momento en Configuración.</string>
     <string name="onboarding_notifications_title">Permitir notificaciones</string>
     <string name="onboarding_notifications_description">Activa las alertas de reproducción y descargas.</string>
@@ -1221,7 +1221,7 @@
     <string name="onboarding_finish_description">La configuración ha finalizado. Empieza a escuchar, o trae contigo tu cuenta y tus datos.</string>
     <string name="finish">Finalizar</string>
     <string name="onboarding_restore_backup">Restaurar copia de seguridad</string>
-    <string name="onboarding_settings_hint">Abre la configuración en el menú superior derecho para personalizar Metrolist.</string>
+    <string name="onboarding_settings_hint">Abre la configuración en el menú superior derecho para personalizar TG VOX.</string>
     <string name="onboarding_no_saved_accounts">No se encontraron cuentas vinculadas.</string>
     <string name="onboarding_account_picture">Foto de perfil de %1$s</string>
     <string name="migrated">Migrado</string>
@@ -1309,7 +1309,7 @@
     <string name="settings_artist_icon_source">Fuente del icono del artista</string>
     <string name="settings_artist_banner_source">Fuente del banner del artista</string>
     <string name="settings_artist_source_custom">Personalizado</string>
-    <string name="settings_seconds_value">%1$d segundos</string>
+    <string name="settings_seconds_value">%1$d segundos</string>
     <string name="settings_playback_speed_locked_listen_together">La velocidad de reproducción es fija al usar Escuchar juntos</string>
     <string name="settings_diagnostic_logging">Registro de diagnóstico</string>
     <string name="settings_diagnostic_logging_description">Guarda los diagnósticos de la aplicación en el archivo de registro local</string>
@@ -1369,7 +1369,7 @@
     <string name="menu_keyboard_shortcuts">Atajos de teclado</string>
     <string name="menu_application_logs">Registros de la aplicación</string>
     <string name="menu_report_issue">Reportar un problema…</string>
-    <string name="menu_about_metrolist">Acerca de Metrolist</string>
+    <string name="menu_about_metrolist">Acerca de TG VOX</string>
     <string name="menu_song">Canción</string>
     <string name="menu_stop">Detener</string>
     <string name="menu_go_to_current_song">Ir a la canción actual</string>
@@ -1400,7 +1400,7 @@
     <string name="stats_for_nerds">Estadísticas para nerds</string>
     <string name="copy_debug_info">Copiar información de depuración</string>
     <string name="copy_url_at_current_time">Copiar URL en el momento actual</string>
-    <string name="offset_ms">%1$d ms</string>
+    <string name="offset_ms">%1$d ms</string>
     <string name="retry_cleanup">Reintentar la limpieza</string>
     <string name="windows_login_helper">Ayudante de inicio de sesión de Windows</string>
     <string name="start_login_process">Iniciar proceso de inicio de sesión</string>
@@ -1431,11 +1431,11 @@
     <string name="create_backup">Crear copia de seguridad</string>
     <string name="create_backup_desc">Exporte todas las configuraciones, cuentas, credenciales y datos de la biblioteca</string>
     <string name="restore_backup">Restaurar copia de seguridad</string>
-    <string name="restore_backup_desc">Importe una copia de seguridad de Metrolist de Android o de escritorio y reinicie</string>
+    <string name="restore_backup_desc">Importe una copia de seguridad de TG VOX de Android o de escritorio y reinicie</string>
     <string name="sensitive_backup">Copia de seguridad confidencial</string>
     <string name="restore_backup_confirm">¿Restaurar copia de seguridad?</string>
     <string name="restore">Restaurar</string>
-    <string name="restoring_backup">Restaurando su copia de seguridad…\nMetrolist se reiniciará automáticamente.</string>
+    <string name="restoring_backup">Restaurando su copia de seguridad…\nTG VOX se reiniciará automáticamente.</string>
     <string name="hidden_items_count">Elementos ocultos (%1$d)</string>
     <string name="hidden_library_items">Elementos ocultos de la biblioteca</string>
     <string name="delete_playlist_confirm">¿Eliminar lista de reproducción?</string>
@@ -1443,7 +1443,7 @@
     <string name="privacy_policy">Lee nuestra política de privacidad</string>
     <string name="log_in">Iniciar sesión</string>
     <string name="restore_from_backup">Restaurar copia de seguridad</string>
-    <string name="onboarding_backup_picker_title">Restaurar la copia de seguridad de Metrolist</string>
+    <string name="onboarding_backup_picker_title">Restaurar la copia de seguridad de TG VOX</string>
     <string name="onboarding_backup_picker_error">No se pudo abrir el selector de respaldo: %1$s</string>
     <string name="onboarding_backup_restore_failed">Error de restauración: %1$s</string>
     <string name="edit_sidebar">Editar barra lateral</string>
@@ -1476,7 +1476,7 @@
     <string name="keyboard_shortcuts">Atajos de teclado</string>
     <string name="press_x_or_esc_to_dismiss">Pulsa %1$s ` o Esc para cerrar</string>
     <string name="search_shortcuts">Buscar atajos…</string>
-    <string name="no_shortcuts_matching">No hay atajos que coincidan con "%1$s"</string>
+    <string name="no_shortcuts_matching">No hay atajos que coincidan con %1$s</string>
     <string name="or">o</string>
     <string name="no_lyrics_for_this_track">No hay letra para esta canción</string>
     <string name="shortcuts_playback">Reproducción</string>
@@ -1485,20 +1485,20 @@
     <string name="shortcuts_navigation_interface">Navegación e interfaz</string>
     <string name="shortcut_play_pause">Reproducir/Pausar</string>
     <string name="shortcut_seek_backward_forward">Retroceder o avanzar 5 s</string>
-    <string name="shortcut_jump_percent" formatted="false">Saltar al 0\u0025 – 90\u0025</string>
+    <string name="shortcut_jump_percent" formatted="false">Saltar al 0% – 90%</string>
     <string name="shortcut_next_track">Siguiente canción</string>
     <string name="shortcut_previous_track">Canción anterior</string>
     <string name="shortcut_toggle_shuffle">Alternar reproducción aleatoria</string>
     <string name="shortcut_cycle_repeat">Cambiar modo de repetición</string>
-    <string name="shortcut_volume_up_down">Subir/bajar volumen 10\u0025</string>
+    <string name="shortcut_volume_up_down">Subir/bajar volumen 10%</string>
     <string name="shortcut_volume_step">Subir/bajar volumen</string>
     <string name="shortcut_mute_unmute">Silenciar/Quitar silencio</string>
     <string name="shortcut_toggle_video">Alternar modo de vídeo/visor</string>
     <string name="shortcut_toggle_fullscreen_video">Alternar vídeo en pantalla completa</string>
     <string name="shortcut_toggle_captions">Activar o desactivar subtítulos</string>
     <string name="shortcut_open_search">Abrir búsqueda</string>
-    <string name="shortcut_toggle_lyrics">Alternar panel de letras / panel lateral</string>
-    <string name="shortcut_toggle_queue">Alternar panel de cola / panel lateral</string>
+    <string name="shortcut_toggle_lyrics">Alternar panel de letras / panel lateral</string>
+    <string name="shortcut_toggle_queue">Alternar panel de cola / panel lateral</string>
     <string name="shortcut_open_settings">Abrir ajustes</string>
     <string name="shortcut_toggle_shortcuts">Alternar hoja de atajos</string>
     <string name="shortcut_developer_log">Visor de registros de desarrollador</string>
@@ -1541,12 +1541,12 @@
         <item quantity="other">%1$d canciones</item>
     </plurals>
     <string name="app_data">Datos de la aplicación</string>
-    <string name="backup_picker_title">Restaurar la copia de seguridad de Metrolist</string>
-    <string name="create_backup_dialog_title">Crear copia de seguridad de Metrolist</string>
+    <string name="backup_picker_title">Restaurar la copia de seguridad de TG VOX</string>
+    <string name="create_backup_dialog_title">Crear copia de seguridad de TG VOX</string>
     <string name="backup_created">Copia de seguridad creada</string>
     <string name="backup_failed">Error en la copia de seguridad: %1$s</string>
     <string name="could_not_open_file_picker">No se pudo abrir el selector de archivos: %1$s</string>
-    <string name="restore_replaces_data">Esto reemplaza tu configuración, credenciales, cuentas y datos de la biblioteca actuales. Metrolist se reiniciará automáticamente.</string>
+    <string name="restore_replaces_data">Esto reemplaza tu configuración, credenciales, cuentas y datos de la biblioteca actuales. TG VOX se reiniciará automáticamente.</string>
     <string name="create_backup_countdown">Crear copia de seguridad (%1$d)</string>
     <string name="listen_together_how_it_works">Cómo funciona</string>
     <string name="listen_together_how_it_works_body">Escucha música de forma sincronizada con tus amigos. El anfitrión controla la reproducción y los invitados la siguen automáticamente.</string>
@@ -1584,7 +1584,7 @@
     <string name="downloaded_songs_empty">No hay canciones descargadas</string>
     <string name="downloaded_songs_empty_hint">Haz clic en el botón de descarga de cualquier canción para guardarla y reproducirla sin conexión.</string>
     <string name="cached_songs_title">Canciones en caché</string>
-    <string name="cached_songs_subtitle">%1$s MB almacenados en caché durante el streaming</string>
+    <string name="cached_songs_subtitle">%1$s MB almacenados en caché durante el streaming</string>
     <string name="cached_songs_empty">No hay canciones en caché</string>
     <string name="cached_songs_empty_hint">Aquí aparecerán las canciones almacenadas en caché durante la reproducción.</string>
     <string name="uploaded_songs_title">Canciones subidas</string>
@@ -1609,7 +1609,7 @@
     <string name="tray_show_window">Mostrar ventana</string>
     <string name="tray_show_miniplayer">Mostrar minireproductor</string>
     <string name="tray_settings">Ajustes</string>
-    <string name="tray_quit_metrolist">Salir de Metrolist</string>
+    <string name="tray_quit_metrolist">Salir de TG VOX</string>
     <string name="sign_in_discord">Iniciar sesión en Discord</string>
     <string name="discord_sign_in_unavailable">Inicio de sesión en Discord no disponible</string>
     <string name="sign_in_youtube_music">Iniciar sesión en YouTube Music</string>
@@ -1701,24 +1701,24 @@
     <string name="amazon_music_login_failed">No se pudo iniciar sesión en Amazon Music</string>
     <string name="import_notifier_title">Importando lista</string>
     <string name="import_status_fetching_metadata">Cargando metadatos de la lista…</string>
-    <string name="import_status_fetching_tracks">Cargando canciones: %1$d / %2$s…</string>
+    <string name="import_status_fetching_tracks">Cargando canciones: %1$d / %2$s…</string>
     <string name="import_status_matching_tracks_short">Buscando %1$d de %2$d…</string>
-    <string name="import_status_saving_tracks">Guardando en biblioteca: %1$d / %2$d…</string>
+    <string name="import_status_saving_tracks">Guardando en biblioteca: %1$d / %2$d…</string>
     <string name="import_status_completed">Importación completada</string>
     <string name="import_status_failed">Error en la importación</string>
     <string name="import_notification_channel_name">Importación de listas</string>
     <string name="import_notification_channel_desc">Muestra el progreso y resultado de las importaciones de listas</string>
-    <string name="import_notification_in_progress">Importando "%1$s"</string>
-    <string name="import_notification_success">Se importaron %1$d canciones en "%2$s"</string>
-    <string name="import_notification_partial">Se importaron %1$d canciones en "%2$s" (%3$d no encontradas)</string>
-    <string name="import_notification_failed">Error al importar "%1$s": %2$s</string>
+    <string name="import_notification_in_progress">Importando %1$s</string>
+    <string name="import_notification_success">Se importaron %1$d canciones en %2$s</string>
+    <string name="import_notification_partial">Se importaron %1$d canciones en %2$s (%3$d no encontradas)</string>
+    <string name="import_notification_failed">Error al importar %1$s: %2$s</string>
     <string name="import_error_unsupported_link">Enlace no reconocido o no compatible.</string>
     <string name="import_error_empty_playlist">La lista no contiene canciones importables.</string>
     <string name="import_error_load_failed">Error al cargar la lista: %1$s</string>
     <string name="import_error_details_title">Detalles y errores de importación</string>
     <string name="import_error_details_summary">%1$d canciones no se pudieron cargar o emparejar:</string>
     <string name="import_duplicate_playlist_title">La lista ya existe</string>
-    <string name="import_duplicate_playlist_message">Una lista de reproducción llamada "%1$s" ya existe con %2$d canciones. ¿Importar de todos modos?</string>
+    <string name="import_duplicate_playlist_message">Una lista de reproducción llamada %1$s ya existe con %2$d canciones. ¿Importar de todos modos?</string>
     <string name="import_duplicate_playlist_import_anyway">Importar de todos modos</string>
     <string name="import_duplicate_playlist_skip">Saltar</string>
     <string name="import_action_start">Iniciar importación</string>
@@ -1736,7 +1736,7 @@
     <string name="import_error_no_library_matches">No se pudo encontrar ninguna coincidencia en la biblioteca de música</string>
     <string name="import_error_generic">Error en la importación</string>
     <string name="import_source_youtube_music">YouTube Music</string>
-    <string name="startup_error_title">Error de inicio de Metrolist</string>
+    <string name="startup_error_title">Error de inicio de TG VOX</string>
     <string name="video_viewer">Visor de vídeo</string>
     <string name="subtitles">Subtítulos</string>
     <string name="open_miniplayer">Abrir mini reproductor</string>
@@ -1764,8 +1764,8 @@
     <string name="playlist_type">Lista de reproducción</string>
     <string name="favorites">Favoritas</string>
     <string name="user">Usuario</string>
-    <string name="bitrate_value">%1$d kbit/s</string>
-    <string name="sample_rate_value">%1$d Hz</string>
+    <string name="bitrate_value">%1$d kbit/s</string>
+    <string name="sample_rate_value">%1$d Hz</string>
     <string name="import_error_unsupported_playlist_entries">Esta lista de reproducción contiene archivos locales o enlaces directos a los que Android no puede acceder. Importa una lista con enlaces de YouTube o elige los archivos locales en el equipo de escritorio.</string>
     <string name="import_error_local_files_require_local_playlist">Los archivos de audio locales solo se pueden importar en una lista de reproducción local.</string>
     <string name="import_error_file_read_failed">No se pudo leer el archivo de la lista de reproducción. Vuelve a elegirlo y concede acceso al archivo.</string>
@@ -1786,7 +1786,7 @@
     <string name="device_connect_device_type_wear_os">Wear OS</string>
     <string name="device_connect_device_type_ios">iOS</string>
     <string name="device_connect_device_type_unknown">Dispositivo desconocido</string>
-    <string name="device_connect_device_type_and_model">%1$s · %2$s</string>
+    <string name="device_connect_device_type_and_model">%1$s · %2$s</string>
     <string name="device_connect_picker_title">Conectar a un dispositivo</string>
     <string name="device_connect_available">Disponible</string>
     <string name="settings_disable_wayland_fix">Deshabilitar corrección de escala de Wayland</string>
@@ -1816,7 +1816,7 @@
     <string name="canvas_source_youtube_music_video">Vídeo musical de YouTube</string>
     <string name="seek_duration_description_android">Segundos a saltar al hacer doble toque en la carátula o usando los controles de salto</string>
     <string name="seek_duration_description_skip_controls">Segundos a saltar con los controles de salto</string>
-    <string name="seek_feedback_seconds">%1$d s</string>
+    <string name="seek_feedback_seconds">%1$d s</string>
     <string name="seek_feedback_description">%1$s, %2$s</string>
     <string name="keep_screen_on">Mantener la pantalla encendida</string>
     <string name="keep_screen_on_both">%1$s + %2$s</string>
@@ -1846,7 +1846,7 @@
     <string name="available_devices">Dispositivos disponibles</string>
     <string name="no_device_connected">Ningún dispositivo conectado</string>
     <string name="no_device_found">No se encontró ningún dispositivo</string>
-    <string name="no_compatible_devices">No se encontró ningún dispositivo compatible con Google Cast, FCast, DLNA o Metrolist.</string>
+    <string name="no_compatible_devices">No se encontró ningún dispositivo compatible con Google Cast, FCast, DLNA o TG VOX.</string>
     <string name="show_player_cast_button">Botón de transmisión</string>
     <string name="show_player_video_button">Selector de audio y vídeo</string>
     <string name="onboarding_language_lyrics_description">Elige el idioma de la aplicación y cómo se muestran las letras.</string>
@@ -1875,7 +1875,7 @@
     <string name="equalizer_invalid_profile">Este archivo no es un perfil EQ paramétrico</string>
     <string name="equalizer_autoeq_unavailable">No se pudieron cargar los perfiles de AutoEQ</string>
     <string name="skip_silence_instant">Salto instantáneo del silencio</string>
-    <string name="skip_silence_instant_desc">Después de 2 segundos de silencio, salta hasta 15 segundos. Puede omitir audio silencioso.</string>
+    <string name="skip_silence_instant_desc">Después de 2 segundos de silencio, salta hasta 15 segundos. Puede omitir audio silencioso.</string>
     <string name="share_lyrics">Compartir letras</string>
     <string name="share_as_text">Compartir como texto</string>
     <string name="customize_colors">Personalizar colores</string>
@@ -1886,7 +1886,7 @@
     <string name="lyrics_share_failed">No se pudo crear o exportar la imagen. Inténtalo de nuevo.</string>
     <string name="lyrics_share_color">%1$s: #%2$s</string>
     <string name="lyrics_share_save_image">Guardar PNG</string>
-    <string name="lyrics_share_text">"%1$s"\n\n%2$s - %3$s\n%4$s</string>
+    <string name="lyrics_share_text">%1$s\n\n%2$s - %3$s\n%4$s</string>
     <string name="edit_artist">Editar artista</string>
     <string name="artist_name">Nombre del artista</string>
     <string name="clear_artist_alias">Borrar alias del artista</string>
@@ -1908,12 +1908,12 @@
     <string name="density_very_compact">Muy compacto (65%)</string>
     <string name="density_ultra_compact">Ultra compacto (55%)</string>
     <string name="loudness_level">Nivel de sonoridad</string>
-    <string name="loudness_level_aggressive">Agresivo (-7 dB)</string>
-    <string name="loudness_level_loud">Alto (-11 dB)</string>
-    <string name="loudness_level_balanced">Equilibrado (-14 dB)</string>
-    <string name="loudness_level_quiet">Bajo (-19 dB)</string>
+    <string name="loudness_level_aggressive">Agresivo (-7 dB)</string>
+    <string name="loudness_level_loud">Alto (-11 dB)</string>
+    <string name="loudness_level_balanced">Equilibrado (-14 dB)</string>
+    <string name="loudness_level_quiet">Bajo (-19 dB)</string>
     <string name="lyrics_share_limit">Puede seleccionar hasta %1$d líneas.</string>
-    <string name="lyrics_share_selected_count">%1$d / %2$d seleccionados</string>
+    <string name="lyrics_share_selected_count">%1$d / %2$d seleccionados</string>
     <string name="lyrics_share_text_size">Tamaño de texto: %1$d%</string>
     <string name="lyrics_share_content_scale">Escala de contenido: %1$d%</string>
     <string name="lyrics_share_auto_fit">Restablecer al ajuste automático</string>
@@ -1935,8 +1935,8 @@
     <string name="file_size_unit_terabyte">TB</string>
     <string name="partial_song_count">≥ %1$s</string>
     <string name="http_status_code">HTTP %1$d</string>
-    <string name="lyrics_offset_decrease">−%1$d ms</string>
-    <string name="lyrics_offset_increase">+%1$d ms</string>
+    <string name="lyrics_offset_decrease">−%1$d ms</string>
+    <string name="lyrics_offset_increase">+%1$d ms</string>
     <string name="milliseconds_unit">ms</string>
     <string name="playlist_add_progress">Se han procesado %1$d de %2$d canciones</string>
     <string name="playlist_add_stopped">Se han añadido %1$d canciones o ya estaban presentes; queda por confirmar la adición de %2$d canciones. Se han conservado las canciones añadidas.</string>
@@ -1944,7 +1944,7 @@
     <string name="upload_sign_in_required">Inicia sesión en YouTube Music antes de subir canciones.</string>
     <string name="upload_unsupported_type">YouTube Music no admite este formato de archivo. Conviértelo a MP3, M4A, WMA, FLAC u OGG antes de subirlo. También se admiten archivos Ogg Opus (.opus).</string>
     <string name="upload_empty_file">El archivo seleccionado está vacío o no se puede determinar su tamaño.</string>
-    <string name="upload_too_large">Los archivos que subas a YouTube Music deben tener un tamaño inferior a 300 MB.</string>
+    <string name="upload_too_large">Los archivos que subas a YouTube Music deben tener un tamaño inferior a 300 MB.</string>
     <string name="upload_http_error">La carga falló (%1$d).</string>
     <string name="upload_already_exists">Esta canción ya está en tus subidas de YouTube Music.</string>
     <string name="delete_upload">Eliminar subida</string>
@@ -1994,9 +1994,9 @@
     <string name="ai_model_same_as_translation">Igual al modelo de traducción</string>
     <string name="ai_model_search">Buscar modelos</string>
     <string name="ai_model_custom_id">Usar ID de modelo personalizado</string>
-    <string name="ai_model_price">%1$s entrada / %2$s salida por 1M tokens</string>
+    <string name="ai_model_price">%1$s entrada / %2$s salida por 1M tokens</string>
     <string name="ai_model_free">Gratis</string>
-    <string name="ai_model_speed">~%1$s tokens/s</string>
+    <string name="ai_model_speed">~%1$s tokens/s</string>
     <string name="ai_model_load_failed">No se pudieron cargar los modelos</string>
     <string name="ai_model_api_key_needed">Agrega una clave API para cargar la lista de modelos</string>
     <string name="ai_model_none_found">Ningún modelo coincide con tu búsqueda</string>
@@ -2011,7 +2011,7 @@
     <string name="ai_test_detection_result">Detección: necesita traducción = %1$s</string>
     <string name="ai_test_translation_result">Ejemplo de traducción: %1$s</string>
     <string name="openrouter_signed_in_description">Sesión iniciada. La aplicación ignora tu clave API mientras permanezcas conectado.</string>
-    <string name="export_as_format">Exportar como "%1$s"</string>
+    <string name="export_as_format">Exportar como %1$s</string>
     <string name="exporting_collection">Exportando %1$s</string>
     <string name="recognition_network_error">No se ha podido conectar con el servicio de reconocimiento. Comprueba tu conexión a Internet e inténtalo de nuevo.</string>
     <string name="recognition_service_temporarily_unavailable">Servicio de reconocimiento de música temporalmente no disponible</string>
@@ -2042,7 +2042,7 @@
     <string name="no_match_found">No se encontró ninguna coincidencia</string>
     <string name="recognition_error">Error de reconocimiento</string>
     <string name="try_again">Intenta de nuevo</string>
-    <string name="play_on_app">Reproducir en Metrolist</string>
+    <string name="play_on_app">Reproducir en TG VOX</string>
     <string name="re_listen">Escuchar de nuevo</string>
     <string name="stands_with_palestine">Este proyecto está con Palestina</string>
     <string name="recognition_match_found">Coincidencia encontrada</string>
@@ -2061,7 +2061,7 @@
     <string name="onboarding_continue_without_migration">Continuar con una biblioteca vacía</string>
     <string name="onboarding_migration_recovery_description">Puedes volver a intentarlo o continuar con una biblioteca vacía. Se conservará una copia de recuperación de tu base de datos original en este dispositivo. Puedes restaurar una copia de seguridad después de la configuración.</string>
     <string name="onboarding_migration_failed">No se pudo preparar tu biblioteca. Tus datos originales se han conservado.</string>
-    <string name="onboarding_library_migrated_description">Tus listas de reproducción, historial, Me gusta y datos de la biblioteca están listos en esta versión de Metrolist.</string>
+    <string name="onboarding_library_migrated_description">Tus listas de reproducción, historial, Me gusta y datos de la biblioteca están listos en esta versión de TG VOX.</string>
     <string name="onboarding_notifications_denied">Las notificaciones están desactivadas. Puedes activarlas más tarde en los ajustes de la aplicación en Android o elegir No para continuar.</string>
     <string name="mini_player_video_prerequisite">Primero activa Reproducir vídeos musicales en los ajustes de reproducción</string>
     <string name="download_folder_access_failed">No se pudo guardar el permiso de acceso a esta carpeta. Elige una carpeta con acceso de lectura y escritura.</string>
@@ -2086,9 +2086,9 @@
     <string name="updates_notification_settings">Ajustes de notificaciones de Android</string>
     <string name="widget_recognizer_open_result">Abrir canción identificada</string>
     <string name="statistics_load_failed">No se pudieron actualizar las estadísticas. Vuelve a intentarlo.</string>
-    <string name="desktop_platform_unsupported">Metrolist no es compatible con este sistema operativo. Usa Windows 10 o posterior, macOS o una distribución de Linux distinta de Omarchy.</string>
+    <string name="desktop_platform_unsupported">TG VOX no es compatible con este sistema operativo. Usa Windows 10 o posterior, macOS o una distribución de Linux distinta de Omarchy.</string>
     <string name="shortcut_toggle_expanded">Expandir o contraer el reproductor</string>
-    <string name="desktop_display_unavailable">Metrolist no pudo conectarse a la pantalla X de esta sesión. Inícialo desde tu sesión de escritorio con la variable DISPLAY configurada.</string>
+    <string name="desktop_display_unavailable">TG VOX no pudo conectarse a la pantalla X de esta sesión. Inícialo desde tu sesión de escritorio con la variable DISPLAY configurada.</string>
     <string name="webkit_install_hint">El inicio de sesión integrado requiere WebKitGTK 4.1 (%1$s). Instálalo con el gestor de paquetes de tu sistema.</string>
     <string name="webkit_install_command">Instálalo con:\n%1$s</string>
     <string name="webkit_appimage_hint">Las versiones AppImage también usan las bibliotecas WebKitGTK del sistema para iniciar sesión.</string>
@@ -2101,7 +2101,7 @@
     <string name="video_stats_latency_value">%1$s ms</string>
     <string name="video_stats_media_stream_value">%1$s / %2$s MB (%3$s%)</string>
     <string name="video_stats_position_volume_value">%1$s | Vol.: %2$s</string>
-    <string name="download_folder_unavailable">No se pudo usar esta carpeta. Elige una carpeta con permiso de escritura a la que el sistema o el entorno aislado permitan acceder a Metrolist.</string>
+    <string name="download_folder_unavailable">No se pudo usar esta carpeta. Elige una carpeta con permiso de escritura a la que el sistema o el entorno aislado permitan acceder a TG VOX.</string>
     <string name="window_maximize">Maximizar</string>
     <string name="window_restore">Restaurar ventana</string>
     <string name="equalizer_stream_unavailable">El ecualizador y el preamplificador no están disponibles para esta transmisión. Los cambios se aplicarán al reproducir una canción compatible.</string>
@@ -2116,7 +2116,7 @@
     <string name="queue_youtube_history_paused_desc">Reanuda el historial de escucha para guardar en cola las reproducciones sin conexión</string>
     <string name="search_online_failed">No se pudo buscar en línea. Comprueba tu conexión y vuelve a intentarlo.</string>
     <string name="search_load_more_failed">No se pudieron cargar más resultados.</string>
-    <string name="discord_error_gateway_configuration">Discord rechazó la configuración de conexión. Actualiza Metrolist antes de volver a intentarlo.</string>
+    <string name="discord_error_gateway_configuration">Discord rechazó la configuración de conexión. Actualiza TG VOX antes de volver a intentarlo.</string>
     <string name="discord_preview_buttons_adjusted">Discord acorta las etiquetas largas de los botones y omite los botones cuyos enlaces son demasiado largos. Esta vista previa muestra los botones que se enviarán.</string>
     <string name="discord_presence_status_warning">Cuando está activado, Rich Presence envía el estado «En línea» a Discord. Puede sustituir los estados «Invisible» o «No molestar», incluso al detener la reproducción.</string>
     <string name="discord_refresh_queued">Actualización de presencia en cola.</string>
@@ -2151,8 +2151,8 @@
     <string name="theme_color_rose">Rosa</string>
     <string name="theme_color_red">Rojo</string>
     <string name="theme_color_gold">Dorado</string>
-    <string name="backup_unsupported_format">Esta versión de Metrolist no admite este formato de copia de seguridad.</string>
-    <string name="backup_unsupported_database">Esta versión de Metrolist no admite la versión de la base de datos de esta copia de seguridad.</string>
+    <string name="backup_unsupported_format">Esta versión de TG VOX no admite este formato de copia de seguridad.</string>
+    <string name="backup_unsupported_database">Esta versión de TG VOX no admite la versión de la base de datos de esta copia de seguridad.</string>
     <string name="backup_too_large">La copia de seguridad supera el límite de tamaño o de entradas permitido.</string>
     <string name="backup_invalid_data">No se pudo leer o validar la copia de seguridad. Puede estar dañada o contener datos no compatibles.</string>
     <string name="search_history_removal_failed">No se pudo borrar el historial de búsqueda de la cuenta. Vuelve a intentarlo cuando tengas conexión.</string>
@@ -2172,7 +2172,7 @@
     <string name="settings_appearance_overview">Tema, fuentes y aspecto del reproductor</string>
     <string name="settings_android_auto_overview">Listas para el coche y destino de adición rápida</string>
     <string name="settings_about_overview">Colaboradores, enlaces de la comunidad y licencias</string>
-    <string name="settings_supported_links_overview">Elige qué enlaces de YouTube se abren en Metrolist</string>
+    <string name="settings_supported_links_overview">Elige qué enlaces de YouTube se abren en TG VOX</string>
     <string name="settings_equalizer_overview">Preajustes de sonido, bandas de frecuencia y perfiles</string>
     <string name="settings_fonts_overview">Selección e importación de fuentes</string>
     <string name="settings_artwork_overview">Portadas animadas, fuentes de imágenes y calidad de vídeo</string>
@@ -2188,7 +2188,7 @@
     <string name="settings_listen_together_overview">Servidor, solicitudes de acceso y sugerencias de canciones</string>
     <string name="settings_device_connect_overview">Dispositivos cercanos, vinculación y reproducción remota</string>
     <string name="settings_release_overview">Notas de versión y opciones de instalación</string>
-    <string name="settings_notification_access_summary">Elige qué notificaciones permite Android para Metrolist</string>
+    <string name="settings_notification_access_summary">Elige qué notificaciones permite Android para TG VOX</string>
     <string name="settings_crash_reports_summary">Lee y comparte informes de fallos guardados</string>
     <string name="settings_content_language_summary">Idioma de las búsquedas y recomendaciones de YouTube Music</string>
     <string name="settings_content_country_summary">Región de las listas de éxitos y recomendaciones de YouTube Music</string>
@@ -2208,7 +2208,7 @@
     <string name="settings_canvas_playback_summary">Reproduce clips cortos o el vídeo musical completo detrás del reproductor</string>
     <string name="settings_normalization_summary">Equilibra el volumen entre canciones para evitar grandes cambios</string>
     <string name="settings_loudness_target_summary">Establece la sonoridad objetivo cuando la normalización de audio esté activada</string>
-    <string name="settings_stop_on_close_summary">Detén la reproducción al quitar Metrolist de las aplicaciones recientes</string>
+    <string name="settings_stop_on_close_summary">Detén la reproducción al quitar TG VOX de las aplicaciones recientes</string>
     <string name="settings_screen_awake_summary">Elige si el reproductor o las letras mantienen la pantalla encendida</string>
     <string name="settings_translation_mode_summary">Traduce las palabras o transcribe su pronunciación al sistema de escritura de destino</string>
     <string name="settings_translation_provider_summary">Elige el servicio que traduce las letras</string>
@@ -2227,7 +2227,7 @@
     <string name="settings_reset_download_folder_summary">Usa la carpeta predeterminada para las canciones descargadas</string>
     <string name="settings_diagnostic_logs_summary">Lee y copia el registro de diagnóstico de la aplicación</string>
     <string name="settings_log_directory_summary">Explora los archivos de registro guardados en tu gestor de archivos</string>
-    <string name="settings_check_releases_summary">Busca en GitHub una versión más reciente de Metrolist</string>
+    <string name="settings_check_releases_summary">Busca en GitHub una versión más reciente de TG VOX</string>
     <string name="settings_share_apk_summary">Comparte el paquete de la aplicación instalada como archivo</string>
     <string name="settings_system_font_summary">Usa la fuente que proporciona tu sistema operativo</string>
     <string name="settings_thumbnail_shape_summary">Elige la forma de las imágenes en el reproductor expandido</string>
@@ -2328,7 +2328,7 @@
     <string name="playback_event_log_raw_description">Diagnóstico de reproducción en tiempo real. Copia o exporta este registro sin procesar cuando se interrumpa la reproducción.</string>
     <string name="playback_event_log_raw_empty">Aún no se han registrado eventos de reproducción. Reproduce una pista para capturar datos de diagnóstico.</string>
     <string name="audio_boost">Preamplificador</string>
-    <string name="equalizer_usage_warning">El equipo de Metrolist no asume ninguna responsabilidad por el uso que hagas de MetroEQ.</string>
+    <string name="equalizer_usage_warning">El equipo de TG VOX no asume ninguna responsabilidad por el uso que hagas de MetroEQ.</string>
     <string name="playlist_cover_updated">Se ha actualizado la portada de la lista de reproducción</string>
     <string name="playlist_cover_removed">Se ha eliminado la portada personalizada</string>
     <string name="login">Iniciar sesión</string>
@@ -2407,7 +2407,7 @@
     <string name="tempo_pitch_presets">Ajustes predefinidos guardados</string>
     <string name="tempo_pitch_save_preset">Guardar configuración predefinida</string>
     <string name="tempo_pitch_preset_name">Nombre del preajuste</string>
-    <string name="tempo_pitch_delete_preset">¿Deseas eliminar el ajuste preestablecido "%1$s"?</string>
+    <string name="tempo_pitch_delete_preset">¿Deseas eliminar el ajuste preestablecido %1$s?</string>
     <string name="back_again_to_exit">Vuelve a pulsar para salir</string>
     <string name="system_equalizer_unavailable">El ecualizador del sistema no está disponible. Inicia la reproducción local y asegúrate de que tienes instalada una aplicación de ecualizador.</string>
     <string name="download_filter_in_playlist">En la lista de reproducción</string>
@@ -2537,10 +2537,10 @@
     <string name="prefer_word_synced_lyrics">Preferir letras sincronizadas por palabra</string>
     <string name="prefer_word_synced_lyrics_description">Busca marcas de tiempo de cada palabra en las fuentes activadas antes de usar letras sincronizadas por línea o sin sincronizar</string>
     <string name="desktop_minimize_to_tray">Minimizar a la bandeja del sistema</string>
-    <string name="desktop_minimize_to_tray_desc">Al cerrar la ventana, Metrolist se minimizará a la bandeja del sistema en lugar de cerrarse</string>
+    <string name="desktop_minimize_to_tray_desc">Al cerrar la ventana, TG VOX se minimizará a la bandeja del sistema en lugar de cerrarse</string>
     <string name="desktop_tray_toggle_on_click">Ocultar o mostrar al hacer clic en el icono de la bandeja</string>
-    <string name="desktop_tray_toggle_on_click_desc">Al hacer clic con el botón izquierdo en el icono de la bandeja, se mostrará u ocultará la ventana de Metrolist</string>
-    <string name="discord_continue_in_browser">Continúa iniciando sesión en Discord desde el navegador. Vuelve a Metrolist cuando hayas terminado.</string>
+    <string name="desktop_tray_toggle_on_click_desc">Al hacer clic con el botón izquierdo en el icono de la bandeja, se mostrará u ocultará la ventana de TG VOX</string>
+    <string name="discord_continue_in_browser">Continúa iniciando sesión en Discord desde el navegador. Vuelve a TG VOX cuando hayas terminado.</string>
     <string name="discord_open_browser_again">Volver a abrir</string>
     <string name="discord_browser_open_failed">No se ha podido abrir el navegador. Inténtalo de nuevo.</string>
     <string name="channel_switch_recovery_hint">No se han podido cargar tus canales de YouTube. Vuelve a iniciar sesión para actualizarla y, después, elige un canal.</string>
@@ -2566,7 +2566,7 @@
     <string name="ai_setup_description">Crea una cuenta de OpenRouter, inicia sesión y elige un modelo gratuito.</string>
     <string name="ai_setup_step">Paso %1$d de %2$d</string>
     <string name="ai_setup_account">Crear una cuenta de OpenRouter</string>
-    <string name="ai_setup_account_description">OpenRouter conecta Metrolist con modelos de IA que traducen letras de canciones.</string>
+    <string name="ai_setup_account_description">OpenRouter conecta TG VOX con modelos de IA que traducen letras de canciones.</string>
     <string name="ai_setup_limits">Los modelos gratuitos permiten hasta %1$d solicitudes por minuto y %2$d al día, o %4$d al día tras comprar al menos %3$d créditos.</string>
     <string name="ai_setup_create_account">Crear cuenta</string>
     <string name="ai_setup_view_limits">Consultar los límites actuales</string>
@@ -2594,8 +2594,8 @@
     <string name="blocked_songs">Canciones bloqueadas</string>
     <string name="content_undo_hint">Puedes revertir esto en %1$s.</string>
     <string name="content_undo_path">%1$s &gt; %2$s &gt; %3$s</string>
-    <string name="account_keyring_required">Metrolist necesita acceso a tu llavero del sistema para restaurar tu cuenta. Desbloquea el llavero. Metrolist lo intentará automáticamente.</string>
-    <string name="account_linux_keyring_required">Metrolist necesita un llavero del sistema para restaurar tu cuenta. Instala libsecret-tools o el paquete de tu distribución que proporciona secret-tool, y asegúrate de que tu llavero está funcionando y desbloqueado. Metrolist lo intentará automáticamente.</string>
+    <string name="account_keyring_required">TG VOX necesita acceso a tu llavero del sistema para restaurar tu cuenta. Desbloquea el llavero. TG VOX lo intentará automáticamente.</string>
+    <string name="account_linux_keyring_required">TG VOX necesita un llavero del sistema para restaurar tu cuenta. Instala libsecret-tools o el paquete de tu distribución que proporciona secret-tool, y asegúrate de que tu llavero está funcionando y desbloqueado. TG VOX lo intentará automáticamente.</string>
     <string name="density_massive">Masivo (200%)</string>
     <string name="density_huge">Enorme (175%)</string>
     <string name="density_extra_large">Extra grande (150%)</string>
@@ -2613,8 +2613,8 @@
     <string name="listen_together_location_custom">Personalizado</string>
     <string name="listen_together_custom_server_name">Servidor personalizado</string>
     <string name="listen_together_custom_server_maintainer">Usuario</string>
-    <string name="desktop_tray_toggle_on_click_desc_mac">Al hacer clic con el botón derecho del ratón en el ícono de la bandeja, se abrirá o se cerrará la ventana de Metrolist</string>
-    <string name="desktop_omarchy_unsupported">Metrolist no funciona en Omarchy. Usa otra distribución de Linux, Windows 10 o una versión posterior, o macOS.</string>
+    <string name="desktop_tray_toggle_on_click_desc_mac">Al hacer clic con el botón derecho del ratón en el ícono de la bandeja, se abrirá o se cerrará la ventana de TG VOX</string>
+    <string name="desktop_omarchy_unsupported">TG VOX no funciona en Omarchy. Usa otra distribución de Linux, Windows 10 o una versión posterior, o macOS.</string>
     <string name="learn_more">Más información</string>
     <string name="view_artists">Ver artistas</string>
     <string name="app_icon_metromallow">Metromallow</string>
@@ -2622,10 +2622,6 @@
     <string name="app_icon_gradient_light">Gradiente de luz</string>
     <string name="app_icon_train_black">Tren Negro</string>
     <string name="app_icon_train_white">Tren blanco</string>
-    <string name="player_bottom_buttons">Botones de reproducción</string>
-    <string name="player_bottom_buttons_description">Elija el orden y la visibilidad de los botones en la parte inferior del reproductor</string>
-    <string name="player_bottom_buttons_preview_description">Algunos botones aparecen sólo cuando están disponibles. Los botones que no encajan se mueven al menú desbordamiento.</string>
-    <string name="player_bottom_button_reorder">Reordenar%1$s</string>
     <plurals name="days">
         <item quantity="one">%1$d día</item>
         <item quantity="many">%1$d días</item>
@@ -2639,4 +2635,5 @@
     <string name="wrapped_longest_streak">Tu racha más larga</string>
     <string name="wrapped_longest_session">Su sesión más larga</string>
     <string name="wrapped_biggest_day">Tu día más grande</string>
+    <string name="settings_car_lights_overview">Colores del tema Magico CarLight por Bluetooth</string>
 </resources>
